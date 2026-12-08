@@ -6,17 +6,17 @@
   <title>Taller // Edición para Michelle</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Syne:wght@700;800&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Rye&display=swap" rel="stylesheet">
   <style>
     :root {
       --desk-bg: #232220;
       --grid-line: rgba(255, 255, 255, 0.055);
       --paper: #f3efe6;
       --paper-edge: #dcd5c7;
-      --ink-black: #191817;
-      --ink-magenta: #d93848;
+      --ink-black: #161514;
+      --ink-red: #cf2e3e;
+      --ink-green: #246b43;
       --ink-ochre: #e09128;
-      --ink-blue: #235789;
       --tape: rgba(235, 224, 185, 0.72);
     }
 
@@ -29,7 +29,6 @@
 
     body {
       background-color: var(--desk-bg);
-      /* Tapete de corte de taller (Cutting Mat) */
       background-image:
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
@@ -45,7 +44,6 @@
       align-items: center;
     }
 
-    /* Barra superior tipo regla de tipómetro */
     .ruler-bar {
       width: 100%;
       max-width: 880px;
@@ -61,7 +59,6 @@
       border-bottom: 1px dashed rgba(255,255,255,0.18);
     }
 
-    /* Mesa de trabajo libre */
     .workbench {
       width: 100%;
       max-width: 880px;
@@ -71,7 +68,6 @@
       gap: 28px;
     }
 
-    /* Cinta adhesiva masking tape hecha con CSS irregular */
     .tape {
       position: absolute;
       width: 88px;
@@ -83,19 +79,18 @@
       pointer-events: none;
     }
 
-    /* 1. HOJA DE PRUEBA DE SERIGRAFÍA (Pliego principal) */
+    /* PLIEGO DE SERIGRAFÍA + RÓTULO */
     .print-sheet {
       background: var(--paper);
-      padding: 26px 22px 30px;
+      padding: 26px 20px 30px;
       position: relative;
       box-shadow:
         0 18px 40px rgba(0,0,0,0.45),
         0 1px 0 var(--paper-edge);
-      transform: rotate(-0.6deg);
+      transform: rotate(-0.5deg);
       border: 1px solid #d5cebf;
     }
 
-    /* Grano real de papel algodón */
     .print-sheet::after {
       content: "";
       position: absolute;
@@ -105,7 +100,6 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
     }
 
-    /* Cruces de registro de imprenta */
     .reg-mark {
       position: absolute;
       font-family: 'IBM Plex Mono', monospace;
@@ -128,43 +122,63 @@
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.68rem;
       color: #5c5850;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding: 0 10px;
     }
 
-    .sheet-title {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: clamp(1.75rem, 5vw, 2.7rem);
-      line-height: 0.98;
-      letter-spacing: -0.03em;
+    /* Encabezado estilo Rótulo Mexicano */
+    .rotulo-header {
+      text-align: center;
+      margin: 4px 0 14px;
+      padding: 0 8px;
+    }
+
+    .rotulo-kicker {
+      font-family: 'Caveat Brush', cursive;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-red);
       text-transform: uppercase;
-      padding: 0 10px;
-      margin-bottom: 10px;
+      transform: rotate(-1.5deg);
+      display: inline-block;
     }
 
-    .sheet-title span {
-      display: block;
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-weight: 400;
-      text-transform: none;
-      font-size: 0.68em;
-      color: var(--ink-magenta);
-      margin-top: 4px;
+    .rotulo-main {
+      font-family: 'Rye', serif;
+      font-size: clamp(1.9rem, 5.4vw, 3.1rem);
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      /* Relleno bicolor horizontal tipo rótulo */
+      background: linear-gradient(180deg, var(--ink-green) 0%, var(--ink-green) 49%, var(--ink-red) 51%, var(--ink-red) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      /* Contorno y sombra de bloque 3D */
+      filter: drop-shadow(1px 1px 0px var(--ink-black))
+              drop-shadow(2px 2px 0px var(--ink-black))
+              drop-shadow(3px 3px 0px var(--ink-black))
+              drop-shadow(4px 4px 0px var(--ink-black));
+      margin: 2px 0 6px;
     }
 
-    /* Contenedor del Bastidor de Serigrafía Interactivo */
+    .rotulo-sub {
+      font-family: 'Caveat Brush', cursive;
+      font-size: clamp(1.15rem, 3vw, 1.45rem);
+      color: var(--ink-black);
+      letter-spacing: 0.02em;
+    }
+
+    /* BASTIDOR DE SERIGRAFÍA */
     .screen-frame-wrapper {
-      margin: 18px auto 14px;
+      margin: 14px auto;
       max-width: 460px;
-      border: 10px solid #8c6d46; /* Marco de madera del bastidor */
+      border: 10px solid #8c6d46;
       box-shadow:
         inset 0 0 14px rgba(0,0,0,0.45),
         0 8px 20px rgba(0,0,0,0.22);
       background: #ebe5d8;
       position: relative;
-      touch-action: none; /* Vital para arrastrar rasero en celular sin hacer scroll */
+      touch-action: none;
       user-select: none;
     }
 
@@ -177,25 +191,22 @@
       background-size: 4px 4px;
     }
 
-    /* Estampa botánica debajo de la emulsión (con sobreimpresión multiply) */
     .serigraph-art {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      padding: 12px;
+      padding: 6px;
     }
 
     .ink-layer {
-      mix-blend-mode: multiply;
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      transition: opacity 0.3s ease;
     }
 
     .ink-layer.hidden-ink {
       opacity: 0 !important;
     }
 
-    /* Canvas donde está la emulsión / tinta fresca que se barre con el rasero */
     canvas#squeegeeCanvas {
       position: absolute;
       inset: 0;
@@ -214,7 +225,7 @@
       bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(25, 24, 23, 0.88);
+      background: rgba(22, 21, 20, 0.9);
       color: #f3efe6;
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.68rem;
@@ -226,7 +237,7 @@
       transition: opacity 0.35s ease;
     }
 
-    /* Controles de tintas planas (Separación de color) */
+    /* Controles de tintas */
     .ink-controls {
       display: flex;
       justify-content: center;
@@ -277,7 +288,7 @@
       color: var(--paper);
     }
 
-    /* 2. TIRA DE CONTACTOS FOTOGRÁFICOS (35mm) + LUPA DE CUENTAHÍLOS */
+    /* TIRA DE CONTACTOS 35MM + FICHA */
     .photo-strip-section {
       display: grid;
       grid-template-columns: 1fr 1.1fr;
@@ -296,7 +307,7 @@
       padding: 14px 12px;
       border: 1px solid #383632;
       box-shadow: 0 12px 26px rgba(0,0,0,0.45);
-      transform: rotate(1.1deg);
+      transform: rotate(1deg);
       position: relative;
     }
 
@@ -338,7 +349,6 @@
       transform: scale(1.04);
     }
 
-    /* Marca de crayón graso de edición fotográfica (China marker rojo) */
     .film-frame.active::after {
       content: "";
       position: absolute;
@@ -358,7 +368,6 @@
     .frame-icon {
       align-self: center;
       font-size: 1.35rem;
-      filter: grayscale(0.2);
     }
 
     .frame-label {
@@ -368,13 +377,12 @@
       text-align: center;
     }
 
-    /* Nota manuscrita / Ficha de lectura ampliada */
     .loupe-note {
       background: #fbf9f3;
       border: 1px solid #cfc7b6;
       padding: 20px 22px;
       box-shadow: 0 10px 24px rgba(0,0,0,0.35);
-      transform: rotate(-0.8deg);
+      transform: rotate(-0.7deg);
       position: relative;
     }
 
@@ -382,7 +390,7 @@
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.68rem;
       text-transform: uppercase;
-      color: var(--ink-magenta);
+      color: var(--ink-red);
       border-bottom: 1px solid #dfd8c8;
       padding-bottom: 6px;
       margin-bottom: 10px;
@@ -421,12 +429,12 @@
 
   <div class="ruler-bar">
     <span>PRUEBA DE TALLER // N.º 01/01</span>
-    <span>SERIGRAFÍA + 35MM</span>
+    <span>SERIGRAFÍA + RÓTULO</span>
   </div>
 
   <main class="workbench">
 
-    <!-- PLIEGO DE SERIGRAFÍA -->
+    <!-- PLIEGO PRINCIPAL -->
     <section class="print-sheet">
       <div class="tape" style="top: -11px; left: 28px; transform: rotate(-4deg);"></div>
       <div class="tape" style="top: -10px; right: 32px; transform: rotate(5deg);"></div>
@@ -438,84 +446,128 @@
 
       <div class="sheet-meta">
         <span>EDICIÓN ESPECIAL: MICHELLE</span>
-        <span>TÉCNICA: TINTA PLANA SOBRE ALGODÓN</span>
+        <span>ESTAMPA DE BARRIO &amp; GALERÍA</span>
       </div>
 
-      <h1 class="sheet-title">
-        Ramo Impreso
-        <span>Para celebrar el triunfo de tu exposición de fotografía.</span>
-      </h1>
+      <!-- Título estilo Rótulo Mexicano -->
+      <div class="rotulo-header">
+        <span class="rotulo-kicker">★ ¡Puro talento en la expo! ★</span>
+        <h1 class="rotulo-main">Flores Pa' Mich</h1>
+        <p class="rotulo-sub">Por rifarte en tu exposición de fotografía</p>
+      </div>
 
-      <!-- BASTIDOR DE SERIGRAFÍA CON RASERO INTERACTIVO -->
+      <!-- BASTIDOR DE SERIGRAFÍA SIN ELEMENTOS EN LOS COSTADOS -->
       <div class="screen-frame-wrapper">
         <div class="mesh-area" id="meshArea">
-          <!-- Arte floral en capas de tinta independientes (Serigrafía / Risografía) -->
           <svg class="serigraph-art" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-            <!-- CAPA 1: TINTA OCRE (Formas orgánicas / Sol de cuarto oscuro) -->
-            <g class="ink-layer" id="layer-ochre" fill="#e09128">
-              <circle cx="205" cy="115" r="56" opacity="0.82"/>
-              <path d="M135 165 C115 140, 125 112, 152 122 C172 130, 165 162, 135 165 Z" opacity="0.88"/>
-              <path d="M262 155 C285 135, 280 105, 252 115 C234 122, 240 152, 262 155 Z" opacity="0.88"/>
-              <ellipse cx="188" cy="212" rx="34" ry="14" transform="rotate(-12 188 212)" opacity="0.75"/>
+            <defs>
+              <!-- Degradado duro bicolor tipo rótulo mexicano (Verde / Rojo Carmín) -->
+              <linearGradient id="rotuloSplitMain" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#246b43"/>
+                <stop offset="48%" stop-color="#246b43"/>
+                <stop offset="52%" stop-color="#cf2e3e"/>
+                <stop offset="100%" stop-color="#cf2e3e"/>
+              </linearGradient>
+
+              <!-- Degradado duro bicolor (Carmín / Ocre Dorado) -->
+              <linearGradient id="rotuloSplitSide" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#cf2e3e"/>
+                <stop offset="48%" stop-color="#cf2e3e"/>
+                <stop offset="52%" stop-color="#e09128"/>
+                <stop offset="100%" stop-color="#e09128"/>
+              </linearGradient>
+            </defs>
+
+            <!-- AURA CIRCULAR DETRÁS DEL RAMO (Halo de rótulo) -->
+            <circle cx="200" cy="135" r="86" fill="#e09128" opacity="0.22"/>
+            <circle cx="200" cy="135" r="76" fill="none" stroke="#cf2e3e" stroke-width="2" stroke-dasharray="6 4" opacity="0.5"/>
+
+            <!-- CAPA 1: SOMBRA EXTRUIDA EN 3D ESTILO LETRA DE RÓTULO -->
+            <g class="ink-layer" id="layer-shadow" fill="#161514">
+              <!-- Sombra del cono / maceta -->
+              <path d="M153 206 L253 206 L229 278 L177 278 Z"/>
+              <!-- Sombra de tallos -->
+              <path d="M204 106 L194 210" stroke="#161514" stroke-width="7" stroke-linecap="round"/>
+              <path d="M142 122 L180 210" stroke="#161514" stroke-width="6" stroke-linecap="round"/>
+              <path d="M266 122 L226 210" stroke="#161514" stroke-width="6" stroke-linecap="round"/>
+              <!-- Sombra de hojas -->
+              <path d="M168 172 C136 164, 126 188, 156 196 C166 198, 172 184, 168 172 Z"/>
+              <path d="M238 168 C270 160, 280 184, 250 192 C240 194, 234 180, 238 168 Z"/>
+              <!-- Sombra flor izquierda -->
+              <path d="M142 84 C156 84, 166 96, 162 110 C174 118, 166 138, 150 134 C142 148, 122 142, 124 126 C110 122, 114 100, 128 100 C128 88, 134 84, 142 84 Z"/>
+              <!-- Sombra flor derecha -->
+              <path d="M266 84 C280 84, 290 96, 286 110 C298 118, 290 138, 274 134 C266 148, 246 142, 248 126 C234 122, 238 100, 252 100 C252 88, 258 84, 266 84 Z"/>
+              <!-- Sombra flor central grande -->
+              <path d="M205 36 C224 36, 236 54, 230 72 C248 80, 244 108, 224 110 C222 130, 194 134, 186 116 C166 120, 156 94, 172 80 C162 62, 182 42, 198 52 C200 40, 202 36, 205 36 Z"/>
             </g>
 
-            <!-- CAPA 2: TINTA CARMÍN / MAGENTA (Pétalos y flores impresas) -->
-            <g class="ink-layer" id="layer-magenta" fill="#d93848">
-              <!-- Flor principal estilo grabado botánico -->
-              <path d="M200 62 C215 82, 238 85, 224 106 C242 120, 226 142, 204 130 C192 150, 168 138, 178 118 C156 112, 164 86, 184 92 C184 70, 194 58, 200 62 Z" opacity="0.9"/>
-              <!-- Botón lateral izquierdo -->
-              <path d="M126 128 C112 104, 134 86, 148 106 C160 88, 178 108, 156 128 C146 138, 132 136, 126 128 Z" opacity="0.88"/>
-              <!-- Botón lateral derecho -->
-              <path d="M268 122 C282 98, 260 82, 246 102 C234 84, 216 104, 238 124 C248 134, 262 130, 268 122 Z" opacity="0.88"/>
-              <!-- Sello editorial -->
-              <rect x="305" y="232" width="64" height="22" rx="2" opacity="0.9"/>
-              <text x="337" y="247" fill="#f3efe6" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="bold" text-anchor="middle">EXPO '26</text>
+            <!-- CAPA 2: COLORES PRINCIPALES BICOLOR (ESTILO ESMALTE DE RÓTULO) -->
+            <g class="ink-layer" id="layer-color">
+              <!-- Cono / Envoltorio estilo rótulo bicolor -->
+              <path d="M146 200 L246 200 L222 272 L170 272 Z" fill="url(#rotuloSplitSide)" stroke="#161514" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Franja decorativa tipo filete de rótulo en el cono -->
+              <line x1="154" y1="220" x2="238" y2="220" stroke="#f3efe6" stroke-width="3"/>
+
+              <!-- Tallos gruesos rotulados -->
+              <path d="M198 100 L188 200" stroke="#246b43" stroke-width="6" stroke-linecap="round"/>
+              <path d="M136 116 L174 200" stroke="#246b43" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M260 116 L220 200" stroke="#246b43" stroke-width="5.5" stroke-linecap="round"/>
+
+              <!-- Hojas con contorno grueso -->
+              <path d="M162 166 C130 158, 120 182, 150 190 C160 192, 166 178, 162 166 Z" fill="#246b43" stroke="#161514" stroke-width="2.8"/>
+              <path d="M232 162 C264 154, 274 178, 244 186 C234 188, 228 174, 232 162 Z" fill="#246b43" stroke="#161514" stroke-width="2.8"/>
+
+              <!-- Flor Izquierda (Bicolor Carmín / Ocre) -->
+              <path d="M136 78 C150 78, 160 90, 156 104 C168 112, 160 132, 144 128 C136 142, 116 136, 118 120 C104 116, 108 94, 122 94 C122 82, 128 78, 136 78 Z" fill="url(#rotuloSplitSide)" stroke="#161514" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="137" cy="110" r="9" fill="#161514"/>
+              <circle cx="137" cy="110" r="4" fill="#f3efe6"/>
+
+              <!-- Flor Derecha (Bicolor Carmín / Ocre) -->
+              <path d="M260 78 C274 78, 284 90, 280 104 C292 112, 284 132, 268 128 C260 142, 240 136, 242 120 C228 116, 232 94, 246 94 C246 82, 252 78, 260 78 Z" fill="url(#rotuloSplitSide)" stroke="#161514" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="261" cy="110" r="9" fill="#161514"/>
+              <circle cx="261" cy="110" r="4" fill="#f3efe6"/>
+
+              <!-- Flor Central Grande (Bicolor Verde / Rojo Carmín como "EL TACO") -->
+              <path d="M199 30 C218 30, 230 48, 224 66 C242 74, 238 102, 218 104 C216 124, 188 128, 180 110 C160 114, 150 88, 166 74 C156 56, 176 36, 192 46 C194 34, 196 30, 199 30 Z" fill="url(#rotuloSplitMain)" stroke="#161514" stroke-width="3.2" stroke-linejoin="round"/>
+              <circle cx="198" cy="78" r="12" fill="#e09128" stroke="#161514" stroke-width="2.8"/>
+              <circle cx="198" cy="78" r="4.5" fill="#161514"/>
             </g>
 
-            <!-- CAPA 3: TINTA NEGRA (Lineart de grabado, tallos y tipografía de taller) -->
-            <g class="ink-layer" id="layer-black" stroke="#191817" fill="none" stroke-linecap="round">
-              <!-- Tallos cruzados -->
-              <path d="M198 112 Q192 185 178 268" stroke-width="2.6"/>
-              <path d="M144 122 Q168 190 212 268" stroke-width="2.2"/>
-              <path d="M254 118 Q224 188 188 268" stroke-width="2.2"/>
-              <!-- Hojas grabadas con achurado -->
-              <path d="M168 178 C142 172, 132 192, 158 198 C166 200, 172 188, 168 178 Z" stroke-width="1.8"/>
-              <path d="M148 184 L164 188 M152 191 L163 193" stroke-width="1.2"/>
-              <path d="M226 172 C252 164, 262 184, 236 192 C228 194, 222 182, 226 172 Z" stroke-width="1.8"/>
-              <path d="M246 178 L230 183 M242 185 L231 187" stroke-width="1.2"/>
-              <!-- Pistilos y detalles de trazo -->
-              <circle cx="198" cy="105" r="5" fill="#191817"/>
-              <path d="M198 105 L188 92 M198 105 L209 93 M198 105 L202 119" stroke-width="1.4"/>
-              <!-- Papel kraft estilizado en líneas de contorno -->
-              <path d="M148 214 L242 214 L218 274 L172 274 Z" stroke-width="2" stroke-dasharray="5 3"/>
-              <!-- Anotación de margen tipo prueba de artista -->
-              <text x="24" y="256" fill="#191817" stroke="none" font-family="IBM Plex Mono, monospace" font-size="9.5">P/A — Para Mich</text>
-              <text x="24" y="270" fill="#191817" stroke="none" font-family="IBM Plex Mono, monospace" font-size="8.5" opacity="0.75">Mirada &amp; Composición</text>
+            <!-- CAPA 3: FILETES Y BRILLOS DE PINCEL DE ROTULISTA -->
+            <g class="ink-layer" id="layer-highlights" stroke="#f3efe6" fill="none" stroke-linecap="round">
+              <!-- Brillos blancos en pétalos como pintura fresca en espejo -->
+              <path d="M192 43 Q202 38 212 46" stroke-width="2.5"/>
+              <path d="M170 84 Q166 94 173 102" stroke-width="2.2"/>
+              <path d="M128 91 Q136 87 144 92" stroke-width="2"/>
+              <path d="M252 91 Q260 87 268 92" stroke-width="2"/>
+              <!-- Filetes en hojas -->
+              <path d="M136 174 L152 178" stroke-width="1.8"/>
+              <path d="M258 170 L242 174" stroke-width="1.8"/>
             </g>
           </svg>
 
-          <!-- Capa de malla entintada que se revela al deslizar el dedo/mouse -->
+          <!-- Capa de malla entintada que se revela al deslizar el rasero -->
           <canvas id="squeegeeCanvas"></canvas>
           <div class="squeegee-hint" id="squeegeeHint">⇄ Desliza el rasero sobre la malla para estampar</div>
         </div>
       </div>
 
-      <!-- Separación de tintas (como en taller de gráfica) -->
+      <!-- Separación de capas de tinta -->
       <div class="ink-controls">
-        <button class="ink-swatch active" data-layer="layer-black">
-          <span class="swatch-dot" style="background:#191817;"></span> Tinta Negra
+        <button class="ink-swatch active" data-layer="layer-shadow">
+          <span class="swatch-dot" style="background:#161514;"></span> Sombra 3D
         </button>
-        <button class="ink-swatch active" data-layer="layer-magenta">
-          <span class="swatch-dot" style="background:#d93848;"></span> Carmín
+        <button class="ink-swatch active" data-layer="layer-color">
+          <span class="swatch-dot" style="background:#cf2e3e;"></span> Esmalte Bicolor
         </button>
-        <button class="ink-swatch active" data-layer="layer-ochre">
-          <span class="swatch-dot" style="background:#e09128;"></span> Ocre
+        <button class="ink-swatch active" data-layer="layer-highlights">
+          <span class="swatch-dot" style="background:#e09128;"></span> Filete / Brillo
         </button>
         <button class="btn-reset-print" id="reinkBtn">↻ Entintar malla</button>
       </div>
     </section>
 
-    <!-- TIRA DE NEGATIVOS / HOJA DE CONTACTOS + FICHA CURATORIAL -->
+    <!-- TIRA DE NEGATIVOS / HOJA DE CONTACTOS + FICHA -->
     <section class="photo-strip-section">
       <div class="contact-sheet">
         <div class="film-sprockets">
@@ -560,7 +612,6 @@
         </div>
       </div>
 
-      <!-- Nota de revisión con lupa -->
       <article class="loupe-note">
         <div class="tape" style="top: -11px; right: 24px; width: 72px; transform: rotate(3deg);"></div>
         <div class="loupe-header">
@@ -581,7 +632,7 @@
   </main>
 
   <script>
-    // --- 1. SIMULACIÓN DE RASERO DE SERIGRAFÍA EN CANVAS ---
+    // --- 1. RASERO DE SERIGRAFÍA ---
     const canvas = document.getElementById('squeegeeCanvas');
     const ctx = canvas.getContext('2d');
     const hint = document.getElementById('squeegeeHint');
@@ -598,12 +649,10 @@
       canvas.height = rect.height * 2;
       ctx.scale(2, 2);
 
-      // Relleno de emulsión fotosensible verde-azulada de serigrafía
       ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = '#3b6e6c';
       ctx.fillRect(0, 0, rect.width, rect.height);
 
-      // Textura de trama de malla
       ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
       for (let x = 0; x < rect.width; x += 4) {
         ctx.fillRect(x, 0, 1, rect.height);
@@ -612,8 +661,7 @@
         ctx.fillRect(0, y, rect.width, 1);
       }
 
-      // Etiqueta impresa sobre la emulsión sin revelar
-      ctx.fillStyle = 'rgba(243, 239, 230, 0.85)';
+      ctx.fillStyle = 'rgba(243, 239, 230, 0.88)';
       ctx.font = '600 12px "IBM Plex Mono", monospace';
       ctx.textAlign = 'center';
       ctx.fillText('[ MALLA ENTINTADA — LISTA PARA ESTAMPAR ]', rect.width / 2, rect.height / 2 - 6);
@@ -639,7 +687,6 @@
       ctx.globalCompositeOperation = 'destination-out';
       ctx.lineCap = 'butt';
       ctx.lineJoin = 'round';
-      // Ancho de rasero de serigrafía
       ctx.lineWidth = 54;
 
       ctx.beginPath();
@@ -703,7 +750,7 @@
     reinkBtn.addEventListener('click', initScreenMesh);
     window.addEventListener('load', initScreenMesh);
 
-    // --- 2. SEPARACIÓN DE CAPAS DE TINTA (SERIGRAFÍA) ---
+    // --- 2. SEPARACIÓN DE CAPAS ---
     const swatches = document.querySelectorAll('.ink-swatch');
     swatches.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -714,7 +761,7 @@
       });
     });
 
-    // --- 3. SELECCIÓN DE FOTOGRAMAS EN HOJA DE CONTACTO ---
+    // --- 3. HOJA DE CONTACTO 35MM ---
     const frames = document.querySelectorAll('.film-frame');
     const frameMeta = document.getElementById('frameMeta');
     const frameTitle = document.getElementById('frameTitle');
