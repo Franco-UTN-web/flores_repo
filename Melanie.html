@@ -2,382 +2,789 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Para Melanie — ¡Felicidades por la expo!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Melanie FC // Campeona de la Expo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fff5f8;
-      --surface: #ffffff;
-      --pink-soft: #ffd6e5;
-      --pink-hot: #ff4785;
-      --pink-dark: #9e1946;
-      --ink: #1f1218;
-      --accent-yellow: #ffd166;
-      --border: 2px solid var(--ink);
-      --shadow: 4px 4px 0px var(--ink);
+      --bg-pink: #ffe6ef;
+      --pitch-line: rgba(255, 71, 133, 0.14);
+      --card-bg: #ffffff;
+      --hot-pink: #ff2e74;
+      --soft-pink: #ffb3cd;
+      --bow-red: #ff1744;
+      --gold: #ffbe0b;
+      --turf: #2ec4b6;
+      --ink: #1e1016;
+      --border: 2.5px solid var(--ink);
+      --hard-shadow: 5px 5px 0px var(--ink);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background-color: var(--bg);
-      background-image: radial-gradient(#ffb3ce 1.2px, transparent 1.2px);
-      background-size: 24px 24px;
+      background-color: var(--bg-pink);
+      /* Líneas de cancha de fútbol trazadas en el fondo */
+      background-image:
+        linear-gradient(to right, var(--pitch-line) 2px, transparent 2px),
+        linear-gradient(to bottom, var(--pitch-line) 2px, transparent 2px),
+        radial-gradient(circle at 50% 50%, transparent 110px, var(--pitch-line) 110px, var(--pitch-line) 112px, transparent 112px);
+      background-size: 64px 64px, 64px 64px, 100% 100%;
       color: var(--ink);
-      font-family: 'Bricolage Grotesque', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
+      padding: 18px 14px 72px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 24px 16px 64px;
     }
 
-    /* Cinta superior estilo ticket de partido / exposición */
-    .ticker {
+    .wrapper {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* 1. MARCADOR DE ESTADIO KAWAII */
+    .scoreboard {
       background: var(--ink);
-      color: var(--bg);
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 8px 16px;
-      border-radius: 999px;
-      margin-bottom: 28px;
-      display: inline-flex;
+      color: #fff;
+      border: var(--border);
+      box-shadow: var(--hard-shadow);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 4px 12px rgba(158, 25, 70, 0.15);
+      font-family: 'Chakra Petch', sans-serif;
     }
 
-    .ticker span.dot {
-      width: 8px;
-      height: 8px;
-      background: var(--pink-hot);
+    .team-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .team-box.right {
+      justify-content: flex-end;
+      color: var(--soft-pink);
+    }
+
+    .team-crest {
+      width: 26px;
+      height: 26px;
+      background: var(--hot-pink);
       border-radius: 50%;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      border: 1.5px solid #fff;
     }
 
-    .container {
-      width: 100%;
-      max-width: 680px;
-      background: var(--surface);
+    .score-center {
+      background: #2d1922;
+      border: 1.5px solid var(--hot-pink);
+      border-radius: 10px;
+      padding: 4px 14px;
+      text-align: center;
+    }
+
+    .score-digits {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .match-time {
+      font-size: 0.65rem;
+      color: #ff85b3;
+      letter-spacing: 0.08em;
+      display: block;
+    }
+
+    /* 2. TARJETA PRINCIPAL DE EDICIÓN ESPECIAL (CON COSTURAS DE BALÓN / JERSEY) */
+    .hero-card {
+      background: var(--card-bg);
       border: var(--border);
-      box-shadow: 8px 8px 0px var(--ink);
-      border-radius: 20px;
-      padding: 32px 24px;
+      box-shadow: 7px 7px 0px var(--ink);
+      border-radius: 24px;
+      padding: 24px 20px;
       position: relative;
+      overflow: hidden;
     }
 
-    /* Etiqueta tipo sticker */
-    .badge-sticker {
+    /* Costura decorativa interior estilo jersey */
+    .hero-card::before {
+      content: "";
       position: absolute;
-      top: -16px;
-      right: 20px;
-      background: var(--accent-yellow);
-      border: var(--border);
-      box-shadow: 3px 3px 0px var(--ink);
-      padding: 6px 14px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.85rem;
-      transform: rotate(3deg);
-      user-select: none;
+      inset: 8px;
+      border: 2px dashed var(--soft-pink);
+      border-radius: 18px;
+      pointer-events: none;
     }
 
-    header h1 {
-      font-size: clamp(2.1rem, 5vw, 3.1rem);
-      line-height: 1.05;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 12px;
-    }
-
-    header h1 em {
-      font-family: 'Instrument Serif', serif;
-      font-weight: 400;
-      color: var(--pink-hot);
-      font-size: 1.15em;
-    }
-
-    .subtitle {
-      font-size: 1.05rem;
-      line-height: 1.5;
-      color: #4a353f;
-      margin-bottom: 24px;
-    }
-
-    /* Escenario interactivo del ramo */
-    .stage {
-      background: var(--pink-soft);
-      border: var(--border);
-      border-radius: 16px;
-      padding: 20px;
+    .jersey-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      margin-bottom: 10px;
       position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.9rem, 5.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title span {
+      color: var(--hot-pink);
+      text-decoration: underline wavy var(--gold) 3px;
+      text-underline-offset: 4px;
+    }
+
+    .hero-sub {
+      font-size: 0.98rem;
+      line-height: 1.48;
+      color: #4f3641;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ESCENARIO DE LA CANCHA ROSA + PERSONAJE HELLO KITTY #10 + RAMO */
+    .pitch-stage {
+      background: linear-gradient(180deg, #fff0f6 0%, #ffe0ec 100%);
+      border: var(--border);
+      border-radius: 18px;
+      padding: 16px 12px 14px;
+      position: relative;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 24px;
     }
 
-    .stage-hint {
-      font-size: 0.82rem;
-      font-weight: 600;
-      background: var(--surface);
-      border: 1.5px solid var(--ink);
+    .tap-pill {
+      background: #fff;
+      border: 2px solid var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
       padding: 4px 12px;
       border-radius: 99px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
+      box-shadow: 2px 2px 0px var(--ink);
     }
 
-    svg#bouquet {
+    svg#kittyStriker {
       width: 100%;
-      max-width: 360px;
+      max-width: 370px;
       height: auto;
       overflow: visible;
     }
 
-    .interactive-item {
+    .clickable-part {
       cursor: pointer;
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
       transform-origin: center;
     }
 
-    .interactive-item:hover {
-      transform: scale(1.08) translateY(-4px);
+    .clickable-part:hover {
+      transform: scale(1.06) translateY(-3px);
     }
 
-    .interactive-item:active {
-      transform: scale(0.95);
+    .clickable-part:active {
+      transform: scale(0.94);
     }
 
-    /* Caja dinámica de dedicatorias */
-    .note-box {
+    /* Globo de diálogo vivo */
+    .speech-bubble {
+      margin-top: 10px;
       width: 100%;
-      background: var(--surface);
+      background: #fff;
       border: var(--border);
-      box-shadow: var(--shadow);
+      box-shadow: 3px 3px 0px var(--ink);
       border-radius: 14px;
-      padding: 18px 20px;
-      margin-top: 12px;
-      min-height: 96px;
+      padding: 12px 16px;
+      text-align: center;
+      position: relative;
+    }
+
+    .speech-label {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--hot-pink);
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .speech-msg {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* 3. ÁLBUM DE ESTAMPAS COLECCIONABLES (VOLTEABLES EN 3D) */
+    .album-section {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      transition: background-color 0.2s ease;
-    }
-
-    .note-tag {
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--pink-hot);
-      letter-spacing: 0.06em;
-      margin-bottom: 4px;
-    }
-
-    .note-text {
-      font-size: 1rem;
-      line-height: 1.45;
-      font-weight: 500;
-    }
-
-    /* Botonera inferior */
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
       gap: 12px;
+    }
+
+    .album-header {
+      display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 0 4px;
     }
 
-    button.btn-primary {
-      background: var(--pink-hot);
+    .album-header h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .album-header span {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--gold);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      height: 175px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border: var(--border);
+      box-shadow: var(--hard-shadow);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Frente holográfico de estampa */
+    .card-front {
+      background: linear-gradient(135deg, #ffffff 0%, #ffe3ee 55%, #ffd1e3 100%);
+      overflow: hidden;
+    }
+
+    .card-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+      pointer-events: none;
+    }
+
+    .flip-card:hover .card-front::after {
+      transform: translateX(100%);
+    }
+
+    .card-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    .rarity-badge {
+      background: var(--hot-pink);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink);
+    }
+
+    .card-center-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-emoji-box {
+      width: 44px;
+      height: 44px;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .card-flip-hint {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #7a4b5e;
+      text-align: right;
+    }
+
+    /* Reverso de la estampa con la dedicatoria */
+    .card-back {
+      background: var(--ink);
+      color: #fff;
+      transform: rotateY(180deg);
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .card-back-tag {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.72rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .card-back p {
+      font-size: 0.92rem;
+      line-height: 1.42;
+      color: #ffeaf2;
+    }
+
+    /* 4. BOTÓN DE PENAL / CELEBRACIÓN */
+    .goal-bar {
+      background: var(--card-bg);
+      border: var(--border);
+      box-shadow: var(--hard-shadow);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-goal {
+      flex: 1;
+      min-width: 210px;
+      background: var(--hot-pink);
       color: #fff;
       border: var(--border);
-      box-shadow: var(--shadow);
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.95rem;
-      padding: 12px 20px;
-      border-radius: 12px;
+      box-shadow: 4px 4px 0px var(--ink);
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
       cursor: pointer;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
-      flex: 1;
-      min-width: 200px;
     }
 
-    button.btn-primary:hover {
+    .btn-goal:hover {
       transform: translate(-2px, -2px);
       box-shadow: 6px 6px 0px var(--ink);
     }
 
-    button.btn-primary:active {
+    .btn-goal:active {
       transform: translate(2px, 2px);
       box-shadow: 1px 1px 0px var(--ink);
     }
 
-    .score-pill {
-      background: #f8f9fa;
-      border: var(--border);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.88rem;
+    .goal-counter {
+      font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-pink);
+      border: 2px solid var(--ink);
+      padding: 10px 14px;
+      border-radius: 12px;
     }
 
-    /* Pétalos flotantes */
-    .petal {
+    /* Confeti flotante */
+    .confetti-piece {
       position: fixed;
       pointer-events: none;
       z-index: 999;
-      font-size: 20px;
-      animation: fall linear forwards;
+      font-size: 22px;
+      animation: dropConfetti linear forwards;
     }
 
-    @keyframes fall {
-      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    @keyframes dropConfetti {
+      0% { transform: translateY(-8vh) rotate(0deg) scale(0.8); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg) scale(1.1); opacity: 0; }
     }
   </style>
 </head>
 <body>
 
-  <div class="ticker">
-    <span class="dot"></span>
-    <span>Exposición de Fotografía • Victoria por goleada</span>
-  </div>
-
-  <main class="container">
-    <div class="badge-sticker">MVP DEL DÍA 🏆</div>
-
-    <header>
-      <h1>Flores para <em>Melanie</em>, la crack detrás del lente.</h1>
-      <p class="subtitle">
-        No todos los días se mete un golazo así en una exposición fotográfica. Armé este ramo digital especialmente para ti; toca cada detalle para abrir su nota.
-      </p>
+  <div class="wrapper">
+    <!-- MARCADOR DE ESTADIO -->
+    <header class="scoreboard">
+      <div class="team-box">
+        <span class="team-crest">🎀</span>
+        <span>MELANIE FC</span>
+      </div>
+      <div class="score-center">
+        <div class="score-digits" id="scoreDigits">10 - 0</div>
+        <span class="match-time">EXPO FOTO • 90+5'</span>
+      </div>
+      <div class="team-box right">
+        <span>NERVIOS</span>
+        <span class="team-crest" style="background:#4a353f;">📷</span>
+      </div>
     </header>
 
-    <section class="stage">
-      <div class="stage-hint">👆 Toca las flores, el moño o el balón</div>
+    <!-- TARJETA PRINCIPAL CON ILUSTRACIÓN HELLO KITTY FUTBOLERA + RAMO -->
+    <section class="hero-card">
+      <div class="jersey-tag">★ Ed. Limitada #10 • Campeona de la Expo ★</div>
+      <h1 class="hero-title">¡Golazo de <span>Melanie</span> en la exposición!</h1>
+      <p class="hero-sub">
+        Como hoy ganaste por goleada con tus fotos, te armé tu propio ramo de campeona. Toca cada detalle del dibujo y voltea tus estampas de abajo.
+      </p>
 
-      <!-- Ilustración SVG hecha a medida -->
-      <svg id="bouquet" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Papel envoltorio trasero -->
-        <path d="M180 305L75 130L180 95L285 130L180 305Z" fill="#FFF0F5" stroke="#1F1218" stroke-width="3" stroke-linejoin="round"/>
-        
-        <!-- Tallos -->
-        <path d="M180 280L135 135" stroke="#2D6A4F" stroke-width="5" stroke-linecap="round"/>
-        <path d="M180 280L180 105" stroke="#2D6A4F" stroke-width="5" stroke-linecap="round"/>
-        <path d="M180 280L228 135" stroke="#2D6A4F" stroke-width="5" stroke-linecap="round"/>
-        <path d="M180 280L115 180" stroke="#40916C" stroke-width="4" stroke-linecap="round"/>
-        <path d="M180 280L245 180" stroke="#40916C" stroke-width="4" stroke-linecap="round"/>
+      <div class="pitch-stage">
+        <div class="tap-pill">👆 Toca el moño, las flores, el jersey #10 o el balón</div>
 
-        <!-- Hojas -->
-        <ellipse cx="145" cy="195" rx="18" ry="8" transform="rotate(-35 145 195)" fill="#52B788" stroke="#1F1218" stroke-width="2.5"/>
-        <ellipse cx="215" cy="195" rx="18" ry="8" transform="rotate(35 215 195)" fill="#52B788" stroke="#1F1218" stroke-width="2.5"/>
+        <!-- SVG PERSONALIZADO: GATITA ESTILO HELLO KITTY CON JERSEY #10, RAMO Y BALÓN -->
+        <svg id="kittyStriker" viewBox="0 0 380 285" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Líneas de cancha de fondo en el suelo -->
+          <ellipse cx="190" cy="252" rx="155" ry="22" fill="#ffc2d9" stroke="#1e1016" stroke-width="2.5"/>
+          <path d="M55 252 H325" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <ellipse cx="190" cy="252" rx="48" ry="8" stroke="#ffffff" stroke-width="2"/>
 
-        <!-- Flor 1: Tulipán Rosa Central -->
-        <g class="interactive-item" data-title="Tulipán Principal • Ojo de Fotógrafa" data-msg="Por esa mirada única que tienes para capturar momentos que los demás pasan por alto. ¡Tu trabajo en la expo brilló muchísimo!">
-          <path d="M152 105C152 75 165 60 180 60C195 60 208 75 208 105C208 122 195 132 180 132C165 132 152 122 152 105Z" fill="#FF4785" stroke="#1F1218" stroke-width="3"/>
-          <path d="M165 65L180 85L195 65" stroke="#1F1218" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
+          <!-- PERSONAJE ESTILO HELLO KITTY CON PLAYERA DE FÚTBOL -->
+          <g id="character">
+            <!-- Piernas y tenis deportivos -->
+            <rect x="116" y="216" width="16" height="24" rx="6" fill="#ffffff" stroke="#1e1016" stroke-width="2.8"/>
+            <rect x="148" y="216" width="16" height="24" rx="6" fill="#ffffff" stroke="#1e1016" stroke-width="2.8"/>
+            <path d="M110 238 C110 232, 134 232, 134 242 H110 Z" fill="#ff2e74" stroke="#1e1016" stroke-width="2.5"/>
+            <path d="M146 238 C146 232, 170 232, 170 242 H146 Z" fill="#ff2e74" stroke="#1e1016" stroke-width="2.5"/>
 
-        <!-- Flor 2: Peonía Pastel Izquierda -->
-        <g class="interactive-item" data-title="Peonía Rosa • Dedicación" data-msg="Detrás de cada foto colgada hoy hubo horas de edición, pruebas y paciencia. Qué orgullo ver hasta dónde estás llegando.">
-          <circle cx="128" cy="132" r="28" fill="#FF85A1" stroke="#1F1218" stroke-width="3"/>
-          <circle cx="128" cy="132" r="16" fill="#FFB3C6" stroke="#1F1218" stroke-width="2.5"/>
-          <circle cx="128" cy="132" r="6" fill="#FFD166" stroke="#1F1218" stroke-width="2"/>
-        </g>
+            <!-- Brazo izquierdo saludando -->
+            <path d="M106 164 C86 154, 78 172, 96 184 L110 186" fill="#ffffff" stroke="#1e1016" stroke-width="2.8" stroke-linecap="round"/>
 
-        <!-- Flor 3: Peonía Blanca Derecha -->
-        <g class="interactive-item" data-title="Margarita Blanca • Estilo Propio" data-msg="Porque siempre le pones tu sello auténtico a todo lo que haces, ya sea en la cancha o con la cámara en la mano.">
-          <circle cx="232" cy="132" r="28" fill="#FFFFFF" stroke="#1F1218" stroke-width="3"/>
-          <circle cx="232" cy="132" r="15" fill="#FFE5EC" stroke="#1F1218" stroke-width="2"/>
-          <circle cx="232" cy="132" r="7" fill="#FF4785" stroke="#1F1218" stroke-width="2"/>
-        </g>
+            <!-- JERSEY DE FÚTBOL ROSA #10 (Interactivo) -->
+            <g class="clickable-part" data-tag="Jersey #10 • Capitana" data-msg="El dorsal 10 es solo para las cracks que se echan el equipo al hombro y brillan en la cancha y con la cámara.">
+              <path d="M106 156 L174 156 L182 218 L98 218 Z" fill="#ff2e74" stroke="#1e1016" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Franjas deportivas blancas -->
+              <path d="M114 156 L110 218" stroke="#ffffff" stroke-width="3"/>
+              <path d="M166 156 L170 218" stroke="#ffffff" stroke-width="3"/>
+              <!-- Cuello V blanco -->
+              <path d="M126 156 L140 170 L154 156" fill="#ffffff" stroke="#1e1016" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Número 10 en el pecho -->
+              <text x="140" y="203" fill="#ffffff" stroke="#1e1016" stroke-width="1" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="26" text-anchor="middle">10</text>
+            </g>
 
-        <!-- Detalle Especial: Balón de Fútbol -->
-        <g class="interactive-item" data-title="Balón de Oro • 90+5'" data-msg="¡Golazo al ángulo! Ganaste este partido por goleada. Que este triunfo en la exposición sea el primero de muchísimos campeonatos más.">
-          <circle cx="112" cy="182" r="22" fill="#FFFFFF" stroke="#1F1218" stroke-width="3"/>
-          <polygon points="112,171 121,178 117,188 107,188 103,178" fill="#1F1218"/>
-          <path d="M112 160V171M131 175L121 178M124 198L117 188M100 198L107 188M93 175L103 178" stroke="#1F1218" stroke-width="2.5"/>
-        </g>
+            <!-- Brazo derecho sosteniendo el ramo -->
+            <path d="M174 166 L205 178 C214 182, 210 194, 198 192 L172 184" fill="#ffffff" stroke="#1e1016" stroke-width="2.8" stroke-linecap="round"/>
 
-        <!-- Papel envoltorio delantero -->
-        <path d="M180 305L95 190L180 225L265 190L180 305Z" fill="#FFC2D1" stroke="#1F1218" stroke-width="3" stroke-linejoin="round"/>
+            <!-- CABEZA ICÓNICA DE GATITA -->
+            <g class="clickable-part" data-tag="Vibra Kawaii • 100% Tú" data-msg="Para la fan #1 de Hello Kitty que convierte cualquier lugar en un espacio con toda su esencia y buena energía.">
+              <!-- Orejas puntiagudas -->
+              <path d="M96 86 L92 48 L124 68 Z" fill="#ffffff" stroke="#1e1016" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M184 86 L188 48 L156 68 Z" fill="#ffffff" stroke="#1e1016" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Óvalo facial -->
+              <ellipse cx="140" cy="112" rx="56" ry="44" fill="#ffffff" stroke="#1e1016" stroke-width="3"/>
+              <!-- Ojos ovalados negros -->
+              <ellipse cx="116" cy="116" rx="4.5" ry="6.5" fill="#1e1016"/>
+              <ellipse cx="164" cy="116" rx="4.5" ry="6.5" fill="#1e1016"/>
+              <!-- Nariz amarilla ovalada -->
+              <ellipse cx="140" cy="124" rx="6" ry="4" fill="#ffbe0b" stroke="#1e1016" stroke-width="2.2"/>
+              <!-- 3 bigotes izquierda -->
+              <line x1="74" y1="106" x2="94" y2="110" stroke="#1e1016" stroke-width="2.8" stroke-linecap="round"/>
+              <line x1="70" y1="118" x2="92" y2="119" stroke="#1e1016" stroke-width="2.8" stroke-linecap="round"/>
+              <line x1="75" y1="130" x2="95" y2="127" stroke="#1e1016" stroke-width="2.8" stroke-linecap="round"/>
+              <!-- 3 bigotes derecha -->
+              <line x1="206" y1="106" x2="186" y2="110" stroke="#1e1016" stroke-width="2.8" stroke-linecap="round"/>
+              <line x1="210" y1="118" x2="188" y2="119" stroke="#1e1016" stroke-width="2.8" stroke-linecap="round"/>
+              <line x1="205" y1="130" x2="185" y2="127" stroke="#1e1016" stroke-width="2.8" stroke-linecap="round"/>
+            </g>
 
-        <!-- Detalle Especial: Moño estilo Hello Kitty -->
-        <g class="interactive-item" data-title="Moño Kawaii • Amistad" data-msg="Un detalle muy tú para celebrar en grande. ¡Nunca pierdas esa vibra tan bonita y esa energía que contagias, Mel!">
-          <path d="M180 232C160 212 138 218 142 238C145 254 165 250 180 242Z" fill="#FF1E6E" stroke="#1F1218" stroke-width="3"/>
-          <path d="M180 232C200 212 222 218 218 238C215 254 195 250 180 242Z" fill="#FF1E6E" stroke="#1F1218" stroke-width="3"/>
-          <circle cx="180" cy="237" r="10" fill="#FF4785" stroke="#1F1218" stroke-width="3"/>
-        </g>
-      </svg>
+            <!-- MOÑO ROJO/ROSA EN SU OREJA IZQUIERDA (Interactivo) -->
+            <g class="clickable-part" data-tag="Moño Oficial • Amistad" data-msg="¡Un detalle con mucho cariño para celebrar contigo este gran día, Mel! Siempre es un gusto verte triunfar.">
+              <path d="M174 64 C156 46, 144 62, 156 78 C162 84, 170 78, 174 72 Z" fill="#ff1744" stroke="#1e1016" stroke-width="2.8"/>
+              <path d="M180 68 C198 54, 208 74, 192 86 C184 92, 178 82, 178 74 Z" fill="#ff1744" stroke="#1e1016" stroke-width="2.8"/>
+              <circle cx="176" cy="70" r="8" fill="#ff2e74" stroke="#1e1016" stroke-width="2.8"/>
+            </g>
+          </g>
 
-      <div class="note-box" id="noteBox">
-        <span class="note-tag" id="noteTag">Nota de bienvenida</span>
-        <p class="note-text" id="noteText">Haz clic sobre cualquiera de las 5 piezas del ramo para descubrir lo que dice cada una.</p>
+          <!-- RAMO DE FLORES EN SU MANO (Interactivo) -->
+          <g class="clickable-part" data-tag="Ramo de Campeona • Expo Fotográfica" data-msg="Cada flor de este ramo es por el talento, la paciencia y el ojo artístico que pusiste en tus fotografías hoy.">
+            <!-- Cono envoltorio -->
+            <path d="M254 226 L212 146 L296 146 L254 226 Z" fill="#fff0f5" stroke="#1e1016" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M254 226 L224 172 L254 184 L284 172 L254 226 Z" fill="#ffb3cd" stroke="#1e1016" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Tallos -->
+            <line x1="254" y1="165" x2="236" y2="124" stroke="#2ec4b6" stroke-width="4" stroke-linecap="round"/>
+            <line x1="254" y1="165" x2="256" y2="112" stroke="#2ec4b6" stroke-width="4" stroke-linecap="round"/>
+            <line x1="254" y1="165" x2="276" y2="126" stroke="#2ec4b6" stroke-width="4" stroke-linecap="round"/>
+            <!-- Flor 1 (Tulipán Rosa) -->
+            <path d="M242 114 C242 94, 268 94, 268 114 C268 126, 242 126, 242 114 Z" fill="#ff2e74" stroke="#1e1016" stroke-width="2.6"/>
+            <path d="M248 98 L255 110 L262 98" stroke="#1e1016" stroke-width="2" stroke-linecap="round"/>
+            <!-- Flor 2 (Peonía Pastel) -->
+            <circle cx="232" cy="126" r="15" fill="#ff85b3" stroke="#1e1016" stroke-width="2.6"/>
+            <circle cx="232" cy="126" r="5" fill="#ffbe0b" stroke="#1e1016" stroke-width="2"/>
+            <!-- Flor 3 (Margarita Blanca) -->
+            <circle cx="278" cy="128" r="15" fill="#ffffff" stroke="#1e1016" stroke-width="2.6"/>
+            <circle cx="278" cy="128" r="5" fill="#ff2e74" stroke="#1e1016" stroke-width="2"/>
+            <!-- Mini moño en el ramo -->
+            <circle cx="254" cy="184" r="5" fill="#ff1744" stroke="#1e1016" stroke-width="2"/>
+          </g>
+
+          <!-- BALÓN DE FÚTBOL EN EL CÉSPED (Interactivo) -->
+          <g class="clickable-part" id="soccerBall" data-tag="Balón de Oro • 90+5'" data-msg="¡Hat-trick en la exposición! Que sigan cayendo los goles y los proyectos increíbles en todo lo que hagas.">
+            <circle cx="315" cy="232" r="24" fill="#ffffff" stroke="#1e1016" stroke-width="3"/>
+            <polygon points="315,220 325,227 321,239 309,239 305,227" fill="#1e1016"/>
+            <path d="M315 208 V220 M337 224 L325 227 M329 251 L321 239 M301 251 L309 239 M293 224 L305 227" stroke="#1e1016" stroke-width="2.5"/>
+          </g>
+        </svg>
+
+        <div class="speech-bubble" id="speechBubble">
+          <span class="speech-label" id="speechLabel">Mensaje de vestidor</span>
+          <p class="speech-msg" id="speechMsg">¡Toca cualquier parte de la ilustración para leer tu dedicatoria!</p>
+        </div>
       </div>
     </section>
 
-    <div class="actions">
-      <button class="btn-primary" id="celebrateBtn">🌸 Aventar pétalos y festejar</button>
-      <div class="score-pill">Descubiertas: <span id="counter">0</span>/5</div>
+    <!-- ÁLBUM DE ESTAMPAS COLECCIONABLES (GIRATORIAS EN 3D) -->
+    <section class="album-section">
+      <div class="album-header">
+        <h2>Álbum de la Expo (Toca para voltear)</h2>
+        <span id="flippedCount">0 / 4 LEÍDAS</span>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Estampa 1 -->
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <div class="card-top-meta">
+                <span>N.º 001</span>
+                <span class="rarity-badge">CRACK</span>
+              </div>
+              <div class="card-center-title">
+                <div class="card-emoji-box">📸</div>
+                <span>Ojo de Fotógrafa</span>
+              </div>
+              <span class="card-flip-hint">↻ Toca para ver reverso</span>
+            </div>
+            <div class="card-face card-back">
+              <span class="card-back-tag">Ficha Técnica #01</span>
+              <p>Tienes un don increíble para capturar instantes únicos. Ver tus fotos expuestas hoy es la prueba de todo tu talento.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estampa 2 -->
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <div class="card-top-meta">
+                <span>N.º 002</span>
+                <span class="rarity-badge">GOLAZO</span>
+              </div>
+              <div class="card-center-title">
+                <div class="card-emoji-box">⚽</div>
+                <span>Mentalidad Ganadora</span>
+              </div>
+              <span class="card-flip-hint">↻ Toca para ver reverso</span>
+            </div>
+            <div class="card-face card-back">
+              <span class="card-back-tag">Ficha Técnica #02</span>
+              <p>Igual que en un partido decisivo, entraste a la cancha con seguridad y te llevaste la victoria. ¡Qué orgullo verte lograrlo!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estampa 3 -->
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <div class="card-top-meta">
+                <span>N.º 003</span>
+                <span class="rarity-badge">KAWAII</span>
+              </div>
+              <div class="card-center-title">
+                <div class="card-emoji-box">🎀</div>
+                <span>Sello Auténtico</span>
+              </div>
+              <span class="card-flip-hint">↻ Toca para ver reverso</span>
+            </div>
+            <div class="card-face card-back">
+              <span class="card-back-tag">Ficha Técnica #03</span>
+              <p>Nunca pierdas esa esencia tan tuya, entre lo tierno, lo creativo y lo apasionado que le pones a tus cosas.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estampa 4 -->
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="card-face card-front">
+              <div class="card-top-meta">
+                <span>N.º 004</span>
+                <span class="rarity-badge">TROFEO</span>
+              </div>
+              <div class="card-center-title">
+                <div class="card-emoji-box">🌷</div>
+                <span>Flores Pa' Ti</span>
+              </div>
+              <span class="card-flip-hint">↻ Toca para ver reverso</span>
+            </div>
+            <div class="card-face card-back">
+              <span class="card-back-tag">Ficha Técnica #04</span>
+              <p>Para celebrar en grande este triunfo. ¡Muchísimas felicidades por tu exposición de fotografía, Melanie!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTÓN DE CELEBRACIÓN / TIRAR A GOL -->
+    <div class="goal-bar">
+      <button class="btn-goal" id="goalBtn">⚽ ¡Tirar a gol y festejar con flores!</button>
+      <div class="goal-counter">Goles: <span id="goalCount">10</span></div>
     </div>
-  </main>
+  </div>
 
   <script>
-    const items = document.querySelectorAll('.interactive-item');
-    const noteTag = document.getElementById('noteTag');
-    const noteText = document.getElementById('noteText');
-    const noteBox = document.getElementById('noteBox');
-    const counterEl = document.getElementById('counter');
-    const celebrateBtn = document.getElementById('celebrateBtn');
+    // 1. Interacción con las piezas de la ilustración SVG
+    const parts = document.querySelectorAll('.clickable-part');
+    const speechLabel = document.getElementById('speechLabel');
+    const speechMsg = document.getElementById('speechMsg');
+    const speechBubble = document.getElementById('speechBubble');
 
-    const discovered = new Set();
-
-    items.forEach((item, index) => {
-      item.addEventListener('click', () => {
-        const title = item.getAttribute('data-title');
-        const msg = item.getAttribute('data-msg');
-
-        noteTag.textContent = title;
-        noteText.textContent = msg;
-        noteBox.style.backgroundColor = '#fff0f6';
-        setTimeout(() => noteBox.style.backgroundColor = '#ffffff', 220);
-
-        discovered.add(index);
-        counterEl.textContent = discovered.size;
-
-        spawnPetals(6);
+    parts.forEach(part => {
+      part.addEventListener('click', () => {
+        speechLabel.textContent = part.getAttribute('data-tag');
+        speechMsg.textContent = part.getAttribute('data-msg');
+        speechBubble.style.backgroundColor = '#fff0f6';
+        setTimeout(() => speechBubble.style.backgroundColor = '#ffffff', 220);
+        launchConfetti(8);
       });
     });
 
-    function spawnPetals(count) {
-      const symbols = ['🌸', '🌷', '🎀', '⚽', '✨'];
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement('div');
-        el.className = 'petal';
-        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-        el.style.left = Math.random() * 100 + 'vw';
-        el.style.animationDuration = (2.5 + Math.random() * 2) + 's';
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 4500);
+    // 2. Álbum de estampas volteables en 3D
+    const cards = document.querySelectorAll('.flip-card');
+    const flippedCountEl = document.getElementById('flippedCount');
+    const seenCards = new Set();
+
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('flipped');
+        seenCards.add(idx);
+        flippedCountEl.textContent = `${seenCards.size} / 4 LEÍDAS`;
+        if (card.classList.contains('flipped')) {
+          launchConfetti(5);
+        }
+      });
+    });
+
+    // 3. Botón de Tirar a Gol (suma al marcador y avienta pétalos + balones)
+    const goalBtn = document.getElementById('goalBtn');
+    const goalCountEl = document.getElementById('goalCount');
+    const scoreDigits = document.getElementById('scoreDigits');
+    const soccerBall = document.getElementById('soccerBall');
+    let goals = 10;
+
+    goalBtn.addEventListener('click', () => {
+      goals++;
+      goalCountEl.textContent = goals;
+      scoreDigits.textContent = `${goals} - 0`;
+
+      // Animación de rebote del balón en el SVG
+      soccerBall.style.transform = 'translateY(-28px) rotate(180deg)';
+      setTimeout(() => {
+        soccerBall.style.transform = 'translateY(0) rotate(360deg)';
+      }, 280);
+
+      speechLabel.textContent = `¡GOOOOOL #${goals} DE MELANIE!`;
+      speechMsg.textContent = '¡Otra victoria más para la vitrina! Felicidades por romperla en tu exposición.';
+      launchConfetti(22);
+    });
+
+    function launchConfetti(amount) {
+      const items = ['🌸', '🌷', '🎀', '⚽', '🏆', '✨'];
+      for (let i = 0; i < amount; i++) {
+        const span = document.createElement('span');
+        span.className = 'confetti-piece';
+        span.textContent = items[Math.floor(Math.random() * items.length)];
+        span.style.left = Math.random() * 100 + 'vw';
+        span.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 4200);
       }
     }
-
-    celebrateBtn.addEventListener('click', () => {
-      spawnPetals(24);
-      noteTag.textContent = '¡Felicidades, Melanie!';
-      noteText.textContent = 'Que sigan los éxitos en la fotografía y en todo lo que te propongas. ¡Te lo mereces!';
-    });
   </script>
 </body>
 </html>
