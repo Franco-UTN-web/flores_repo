@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pieza N.º 01 — Para Michelle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --paper: #fbf9f5;
+      --ink: #181816;
+      --muted: #66635b;
+      --accent: #b84a39;
+      --line: rgba(24, 24, 22, 0.22);
+      --transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Modos de iluminación de sala */
+    body.mode-golden {
+      --bg: #efe3cf;
+      --paper: #f7eedf;
+      --ink: #241911;
+      --muted: #755b47;
+      --accent: #c85a17;
+      --line: rgba(36, 25, 17, 0.22);
+    }
+
+    body.mode-darkroom {
+      --bg: #141111;
+      --paper: #1d1818;
+      --ink: #f0e6e6;
+      --muted: #9e8a8a;
+      --accent: #e63946;
+      --line: rgba(240, 230, 230, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      min-height: 100vh;
+      transition: var(--transition);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Textura sutil de papel de algodón */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .exhibition-sheet {
+      width: 100%;
+      max-width: 960px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    @media (max-width: 780px) {
+      .exhibition-sheet {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Barra superior tipo ficha museográfica */
+    .catalog-bar {
+      grid-column: 1 / -1;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .lighting-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .light-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .light-btn.active, .light-btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* Columna izquierda: Obra botánica interactiva */
+    .artwork-panel {
+      padding: 36px 28px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    @media (max-width: 780px) {
+      .artwork-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    .frame-marks {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    svg#botanical-piece {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      margin: 16px 0;
+      overflow: visible;
+    }
+
+    .specimen {
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      transform-origin: bottom center;
+    }
+
+    .specimen:hover {
+      transform: scale(1.05) rotate(-1.5deg);
+    }
+
+    .specimen.selected circle,
+    .specimen.selected path,
+    .specimen.selected ellipse {
+      stroke: var(--accent);
+      stroke-width: 2.5px;
+    }
+
+    .caption-micro {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Columna derecha: Texto curatorial y dedicatoria */
+    .curatorial-panel {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .artist-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 3.6vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+
+    h1 i {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .dedication {
+      font-size: 1.2rem;
+      line-height: 1.55;
+      color: var(--ink);
+      opacity: 0.9;
+    }
+
+    /* Ficha técnica dinámica de cada flor */
+    .placard {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+
+    .placard-header {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .placard-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .placard-body {
+      font-size: 1.08rem;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    /* Firma / Sello de cierre */
+    .sign-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-stamp {
+      background: transparent;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .btn-stamp:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .edition-mark {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <article class="exhibition-sheet">
+    <!-- Barra superior -->
+    <div class="catalog-bar">
+      <span>CAT. 2026 // EXPOSICIÓN DE FOTOGRAFÍA</span>
+      <div class="lighting-controls">
+        <button class="light-btn active" data-mode="default">Luz Galería</button>
+        <button class="light-btn" data-mode="golden">Hora Dorada</button>
+        <button class="light-btn" data-mode="darkroom">Cuarto Oscuro</button>
+      </div>
+    </div>
+
+    <!-- Panel izquierdo: Composición floral minimalista -->
+    <section class="artwork-panel">
+      <div class="frame-marks">
+        <span>[FIG. 01]</span>
+        <span>COMPOSICIÓN BOTÁNICA</span>
+      </div>
+
+      <svg id="botanical-piece" viewBox="0 0 320 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Encuadre de visor fotográfico -->
+        <path d="M25 45V25H45M275 25H295V45M295 295V315H275M45 315H25V295" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/>
+        <circle cx="160" cy="170" r="95" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4"/>
+
+        <!-- Florero geométrico de vidrio / cerámica -->
+        <path d="M128 215H192L204 300H116L128 215Z" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="122" y1="255" x2="198" y2="255" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+
+        <!-- Espécimen 1: Cala / Anturio Arquitectónico -->
+        <g class="specimen selected" data-code="ESPÉCIMEN 01 / 04" data-name="Anturio Terracota — Composición" data-desc="Por tu sensibilidad estética y ese criterio visual que convierte una escena cotidiana en una pieza con discurso propio.">
+          <path d="M160 250C158 190 155 140 160 88" stroke="#5c6b54" stroke-width="2.2"/>
+          <path d="M160 62C136 62 126 88 142 110C152 124 168 124 178 110C194 88 184 62 160 62Z" fill="#c85a48" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="160" y1="74" x2="160" y2="104" stroke="#f2d0a9" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <!-- Espécimen 2: Amapola de Papel -->
+        <g class="specimen" data-code="ESPÉCIMEN 02 / 04" data-name="Amapola Silvestre — Luz y Contraste" data-desc="Porque dominar la luz en fotografía es un arte, y hoy dejaste claro en la sala que sabes exactamente cómo contar historias sin palabras.">
+          <path d="M152 250C135 205 112 170 98 135" stroke="#5c6b54" stroke-width="2"/>
+          <circle cx="95" cy="125" r="24" fill="#e09f3e" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="95" cy="125" r="8" fill="#2b2b28"/>
+        </g>
+
+        <!-- Espécimen 3: Flor de Lino Azul / Gris -->
+        <g class="specimen" data-code="ESPÉCIMEN 03 / 04" data-name="Equinops Botánico — Técnica y Diseño" data-desc="Un homenaje a todo el proceso detrás de cámara: la curaduría, el montaje y la mirada crítica de diseñadora que se nota en cada encuadre.">
+          <path d="M168 250C185 205 208 175 224 142" stroke="#5c6b54" stroke-width="2"/>
+          <circle cx="226" cy="134" r="20" fill="#6b8e9b" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="226" cy="134" r="11" fill="none" stroke="#f4f1ea" stroke-width="1" stroke-dasharray="2 2"/>
+        </g>
+
+        <!-- Espécimen 4: Rama de Eucalipto -->
+        <g class="specimen" data-code="ESPÉCIMEN 04 / 04" data-name="Follaje de Eucalipto — Horizonte" data-desc="Que este logro en la exposición sea solo una muestra de todo lo que vas a crear en las artes visuales. ¡Muchísimas felicidades, Mich!">
+          <path d="M164 250C178 220 198 202 222 188" stroke="#5c6b54" stroke-width="1.8"/>
+          <ellipse cx="195" cy="196" rx="11" ry="6" transform="rotate(-35 195 196)" fill="#7a8c74" stroke="currentColor" stroke-width="1.2"/>
+          <ellipse cx="214" cy="184" rx="10" ry="5" transform="rotate(-20 214 184)" fill="#7a8c74" stroke="currentColor" stroke-width="1.2"/>
+          <ellipse cx="206" cy="207" rx="10" ry="5" transform="rotate(25 206 207)" fill="#7a8c74" stroke="currentColor" stroke-width="1.2"/>
+        </g>
+      </svg>
+
+      <p class="caption-micro">Selecciona cada espécimen en el arreglo para leer su ficha.</p>
+    </section>
+
+    <!-- Panel derecho: Texto curatorial -->
+    <section class="curatorial-panel">
+      <div>
+        <span class="artist-tag">Homenaje a Michelle</span>
+        <h1>El arte de saber <i>mirar</i> y detener el tiempo.</h1>
+        <p class="dedication">
+          Para celebrar el éxito de tu exposición fotográfica. Como no podía entregarte un ramo convencional, diseñé esta pieza botánica interactiva a la altura de tu ojo artístico.
+        </p>
+      </div>
+
+      <div class="placard">
+        <div class="placard-header">
+          <span id="specCode">ESPÉCIMEN 01 / 04</span>
+          <span>COLECCIÓN PRIVADA</span>
+        </div>
+        <h2 class="placard-title" id="specName">Anturio Terracota — Composición</h2>
+        <p class="placard-body" id="specDesc">
+          Por tu sensibilidad estética y ese criterio visual que convierte una escena cotidiana en una pieza con discurso propio.
+        </p>
+      </div>
+
+      <div class="sign-area">
+        <button class="btn-stamp" id="stampBtn">Sellar certificado de exposición</button>
+        <span class="edition-mark" id="stampStatus">EDICIÓN 1/1</span>
+      </div>
+    </section>
+  </article>
+
+  <script>
+    // Cambio de atmósfera de iluminación
+    const lightBtns = document.querySelectorAll('.light-btn');
+    lightBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        lightBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.getAttribute('data-mode');
+        document.body.className = mode === 'default' ? '' : `mode-${mode}`;
+      });
+    });
+
+    // Selección de especímenes botánicos
+    const specimens = document.querySelectorAll('.specimen');
+    const specCode = document.getElementById('specCode');
+    const specName = document.getElementById('specName');
+    const specDesc = document.getElementById('specDesc');
+
+    specimens.forEach(spec => {
+      spec.addEventListener('click', () => {
+        specimens.forEach(s => s.classList.remove('selected'));
+        spec.classList.add('selected');
+
+        specCode.textContent = spec.getAttribute('data-code');
+        specName.textContent = spec.getAttribute('data-name');
+        specDesc.textContent = spec.getAttribute('data-desc');
+      });
+    });
+
+    // Sello interactivo de galería
+    const stampBtn = document.getElementById('stampBtn');
+    const stampStatus = document.getElementById('stampStatus');
+    let stamped = false;
+
+    stampBtn.addEventListener('click', () => {
+      stamped = !stamped;
+      if (stamped) {
+        stampBtn.textContent = '✓ Obra certificada con éxito';
+        stampStatus.textContent = 'FIRMADO // 2026';
+        stampStatus.style.color = 'var(--accent)';
+      } else {
+        stampBtn.textContent = 'Sellar certificado de exposición';
+        stampStatus.textContent = 'EDICIÓN 1/1';
+        stampStatus.style.color = 'var(--muted)';
+      }
+    });
+  </script>
+</body>
+</html>

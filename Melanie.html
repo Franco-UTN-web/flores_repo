@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Melanie — ¡Felicidades por la expo!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff5f8;
+      --surface: #ffffff;
+      --pink-soft: #ffd6e5;
+      --pink-hot: #ff4785;
+      --pink-dark: #9e1946;
+      --ink: #1f1218;
+      --accent-yellow: #ffd166;
+      --border: 2px solid var(--ink);
+      --shadow: 4px 4px 0px var(--ink);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(#ffb3ce 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 64px;
+    }
+
+    /* Cinta superior estilo ticket de partido / exposición */
+    .ticker {
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(158, 25, 70, 0.15);
+    }
+
+    .ticker span.dot {
+      width: 8px;
+      height: 8px;
+      background: var(--pink-hot);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: 8px 8px 0px var(--ink);
+      border-radius: 20px;
+      padding: 32px 24px;
+      position: relative;
+    }
+
+    /* Etiqueta tipo sticker */
+    .badge-sticker {
+      position: absolute;
+      top: -16px;
+      right: 20px;
+      background: var(--accent-yellow);
+      border: var(--border);
+      box-shadow: 3px 3px 0px var(--ink);
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      transform: rotate(3deg);
+      user-select: none;
+    }
+
+    header h1 {
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    header h1 em {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      color: var(--pink-hot);
+      font-size: 1.15em;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: #4a353f;
+      margin-bottom: 24px;
+    }
+
+    /* Escenario interactivo del ramo */
+    .stage {
+      background: var(--pink-soft);
+      border: var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .stage-hint {
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+
+    svg#bouquet {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .interactive-item {
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: center;
+    }
+
+    .interactive-item:hover {
+      transform: scale(1.08) translateY(-4px);
+    }
+
+    .interactive-item:active {
+      transform: scale(0.95);
+    }
+
+    /* Caja dinámica de dedicatorias */
+    .note-box {
+      width: 100%;
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 12px;
+      min-height: 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .note-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--pink-hot);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .note-text {
+      font-size: 1rem;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    /* Botonera inferior */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    button.btn-primary {
+      background: var(--pink-hot);
+      color: #fff;
+      border: var(--border);
+      box-shadow: var(--shadow);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 12px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    button.btn-primary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    button.btn-primary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .score-pill {
+      background: #f8f9fa;
+      border: var(--border);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* Pétalos flotantes */
+    .petal {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 20px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ticker">
+    <span class="dot"></span>
+    <span>Exposición de Fotografía • Victoria por goleada</span>
+  </div>
+
+  <main class="container">
+    <div class="badge-sticker">MVP DEL DÍA 🏆</div>
+
+    <header>
+      <h1>Flores para <em>Melanie</em>, la crack detrás del lente.</h1>
+      <p class="subtitle">
+        No todos los días se mete un golazo así en una exposición fotográfica. Armé este ramo digital especialmente para ti; toca cada detalle para abrir su nota.
+      </p>
+    </header>
+
+    <section class="stage">
+      <div class="stage-hint">👆 Toca las flores, el moño o el balón</div>
+
+      <!-- Ilustración SVG hecha a medida -->
+      <svg id="bouquet" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Papel envoltorio trasero -->
+        <path d="M180 305L75 130L180 95L285 130L180 305Z" fill="#FFF0F5" stroke="#1F1218" stroke-width="3" stroke-linejoin="round"/>
+        
+        <!-- Tallos -->
+        <path d="M180 280L135 135" stroke="#2D6A4F" stroke-width="5" stroke-linecap="round"/>
+        <path d="M180 280L180 105" stroke="#2D6A4F" stroke-width="5" stroke-linecap="round"/>
+        <path d="M180 280L228 135" stroke="#2D6A4F" stroke-width="5" stroke-linecap="round"/>
+        <path d="M180 280L115 180" stroke="#40916C" stroke-width="4" stroke-linecap="round"/>
+        <path d="M180 280L245 180" stroke="#40916C" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Hojas -->
+        <ellipse cx="145" cy="195" rx="18" ry="8" transform="rotate(-35 145 195)" fill="#52B788" stroke="#1F1218" stroke-width="2.5"/>
+        <ellipse cx="215" cy="195" rx="18" ry="8" transform="rotate(35 215 195)" fill="#52B788" stroke="#1F1218" stroke-width="2.5"/>
+
+        <!-- Flor 1: Tulipán Rosa Central -->
+        <g class="interactive-item" data-title="Tulipán Principal • Ojo de Fotógrafa" data-msg="Por esa mirada única que tienes para capturar momentos que los demás pasan por alto. ¡Tu trabajo en la expo brilló muchísimo!">
+          <path d="M152 105C152 75 165 60 180 60C195 60 208 75 208 105C208 122 195 132 180 132C165 132 152 122 152 105Z" fill="#FF4785" stroke="#1F1218" stroke-width="3"/>
+          <path d="M165 65L180 85L195 65" stroke="#1F1218" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Flor 2: Peonía Pastel Izquierda -->
+        <g class="interactive-item" data-title="Peonía Rosa • Dedicación" data-msg="Detrás de cada foto colgada hoy hubo horas de edición, pruebas y paciencia. Qué orgullo ver hasta dónde estás llegando.">
+          <circle cx="128" cy="132" r="28" fill="#FF85A1" stroke="#1F1218" stroke-width="3"/>
+          <circle cx="128" cy="132" r="16" fill="#FFB3C6" stroke="#1F1218" stroke-width="2.5"/>
+          <circle cx="128" cy="132" r="6" fill="#FFD166" stroke="#1F1218" stroke-width="2"/>
+        </g>
+
+        <!-- Flor 3: Peonía Blanca Derecha -->
+        <g class="interactive-item" data-title="Margarita Blanca • Estilo Propio" data-msg="Porque siempre le pones tu sello auténtico a todo lo que haces, ya sea en la cancha o con la cámara en la mano.">
+          <circle cx="232" cy="132" r="28" fill="#FFFFFF" stroke="#1F1218" stroke-width="3"/>
+          <circle cx="232" cy="132" r="15" fill="#FFE5EC" stroke="#1F1218" stroke-width="2"/>
+          <circle cx="232" cy="132" r="7" fill="#FF4785" stroke="#1F1218" stroke-width="2"/>
+        </g>
+
+        <!-- Detalle Especial: Balón de Fútbol -->
+        <g class="interactive-item" data-title="Balón de Oro • 90+5'" data-msg="¡Golazo al ángulo! Ganaste este partido por goleada. Que este triunfo en la exposición sea el primero de muchísimos campeonatos más.">
+          <circle cx="112" cy="182" r="22" fill="#FFFFFF" stroke="#1F1218" stroke-width="3"/>
+          <polygon points="112,171 121,178 117,188 107,188 103,178" fill="#1F1218"/>
+          <path d="M112 160V171M131 175L121 178M124 198L117 188M100 198L107 188M93 175L103 178" stroke="#1F1218" stroke-width="2.5"/>
+        </g>
+
+        <!-- Papel envoltorio delantero -->
+        <path d="M180 305L95 190L180 225L265 190L180 305Z" fill="#FFC2D1" stroke="#1F1218" stroke-width="3" stroke-linejoin="round"/>
+
+        <!-- Detalle Especial: Moño estilo Hello Kitty -->
+        <g class="interactive-item" data-title="Moño Kawaii • Amistad" data-msg="Un detalle muy tú para celebrar en grande. ¡Nunca pierdas esa vibra tan bonita y esa energía que contagias, Mel!">
+          <path d="M180 232C160 212 138 218 142 238C145 254 165 250 180 242Z" fill="#FF1E6E" stroke="#1F1218" stroke-width="3"/>
+          <path d="M180 232C200 212 222 218 218 238C215 254 195 250 180 242Z" fill="#FF1E6E" stroke="#1F1218" stroke-width="3"/>
+          <circle cx="180" cy="237" r="10" fill="#FF4785" stroke="#1F1218" stroke-width="3"/>
+        </g>
+      </svg>
+
+      <div class="note-box" id="noteBox">
+        <span class="note-tag" id="noteTag">Nota de bienvenida</span>
+        <p class="note-text" id="noteText">Haz clic sobre cualquiera de las 5 piezas del ramo para descubrir lo que dice cada una.</p>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn-primary" id="celebrateBtn">🌸 Aventar pétalos y festejar</button>
+      <div class="score-pill">Descubiertas: <span id="counter">0</span>/5</div>
+    </div>
+  </main>
+
+  <script>
+    const items = document.querySelectorAll('.interactive-item');
+    const noteTag = document.getElementById('noteTag');
+    const noteText = document.getElementById('noteText');
+    const noteBox = document.getElementById('noteBox');
+    const counterEl = document.getElementById('counter');
+    const celebrateBtn = document.getElementById('celebrateBtn');
+
+    const discovered = new Set();
+
+    items.forEach((item, index) => {
+      item.addEventListener('click', () => {
+        const title = item.getAttribute('data-title');
+        const msg = item.getAttribute('data-msg');
+
+        noteTag.textContent = title;
+        noteText.textContent = msg;
+        noteBox.style.backgroundColor = '#fff0f6';
+        setTimeout(() => noteBox.style.backgroundColor = '#ffffff', 220);
+
+        discovered.add(index);
+        counterEl.textContent = discovered.size;
+
+        spawnPetals(6);
+      });
+    });
+
+    function spawnPetals(count) {
+      const symbols = ['🌸', '🌷', '🎀', '⚽', '✨'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'petal';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4500);
+      }
+    }
+
+    celebrateBtn.addEventListener('click', () => {
+      spawnPetals(24);
+      noteTag.textContent = '¡Felicidades, Melanie!';
+      noteText.textContent = 'Que sigan los éxitos en la fotografía y en todo lo que te propongas. ¡Te lo mereces!';
+    });
+  </script>
+</body>
+</html>
