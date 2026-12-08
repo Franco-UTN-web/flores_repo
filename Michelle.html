@@ -2,415 +2,733 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pieza N.º 01 — Para Michelle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Taller // Edición para Michelle</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Syne:wght@700;800&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f1ea;
-      --paper: #fbf9f5;
-      --ink: #181816;
-      --muted: #66635b;
-      --accent: #b84a39;
-      --line: rgba(24, 24, 22, 0.22);
-      --transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Modos de iluminación de sala */
-    body.mode-golden {
-      --bg: #efe3cf;
-      --paper: #f7eedf;
-      --ink: #241911;
-      --muted: #755b47;
-      --accent: #c85a17;
-      --line: rgba(36, 25, 17, 0.22);
-    }
-
-    body.mode-darkroom {
-      --bg: #141111;
-      --paper: #1d1818;
-      --ink: #f0e6e6;
-      --muted: #9e8a8a;
-      --accent: #e63946;
-      --line: rgba(240, 230, 230, 0.18);
+      --desk-bg: #232220;
+      --grid-line: rgba(255, 255, 255, 0.055);
+      --paper: #f3efe6;
+      --paper-edge: #dcd5c7;
+      --ink-black: #191817;
+      --ink-magenta: #d93848;
+      --ink-ochre: #e09128;
+      --ink-blue: #235789;
+      --tape: rgba(235, 224, 185, 0.72);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      background-color: var(--desk-bg);
+      /* Tapete de corte de taller (Cutting Mat) */
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        radial-gradient(circle at 50% 30%, #2f2d2a 0%, #1a1917 100%);
+      background-size: 32px 32px, 32px 32px, 100% 100%;
+      color: var(--ink-black);
+      font-family: 'Newsreader', Georgia, serif;
       min-height: 100vh;
-      transition: var(--transition);
-      padding: 20px;
+      overflow-x: hidden;
+      padding: 20px 14px 80px;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
     }
 
-    /* Textura sutil de papel de algodón */
-    body::before {
+    /* Barra superior tipo regla de tipómetro */
+    .ruler-bar {
+      width: 100%;
+      max-width: 880px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #a8a296;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed rgba(255,255,255,0.18);
+    }
+
+    /* Mesa de trabajo libre */
+    .workbench {
+      width: 100%;
+      max-width: 880px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Cinta adhesiva masking tape hecha con CSS irregular */
+    .tape {
+      position: absolute;
+      width: 88px;
+      height: 24px;
+      background: var(--tape);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+      backdrop-filter: blur(1px);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* 1. HOJA DE PRUEBA DE SERIGRAFÍA (Pliego principal) */
+    .print-sheet {
+      background: var(--paper);
+      padding: 26px 22px 30px;
+      position: relative;
+      box-shadow:
+        0 18px 40px rgba(0,0,0,0.45),
+        0 1px 0 var(--paper-edge);
+      transform: rotate(-0.6deg);
+      border: 1px solid #d5cebf;
+    }
+
+    /* Grano real de papel algodón */
+    .print-sheet::after {
       content: "";
-      position: fixed;
+      position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
     }
 
-    .exhibition-sheet {
-      width: 100%;
-      max-width: 960px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      transition: var(--transition);
+    /* Cruces de registro de imprenta */
+    .reg-mark {
+      position: absolute;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: var(--ink-black);
+      opacity: 0.55;
+      user-select: none;
+    }
+    .reg-tl { top: 8px; left: 10px; }
+    .reg-tr { top: 8px; right: 10px; }
+    .reg-bl { bottom: 8px; left: 10px; }
+    .reg-br { bottom: 8px; right: 10px; }
+
+    .sheet-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      color: #5c5850;
+      margin-bottom: 14px;
+      padding: 0 10px;
+    }
+
+    .sheet-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.75rem, 5vw, 2.7rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      padding: 0 10px;
+      margin-bottom: 10px;
+    }
+
+    .sheet-title span {
+      display: block;
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-weight: 400;
+      text-transform: none;
+      font-size: 0.68em;
+      color: var(--ink-magenta);
+      margin-top: 4px;
+    }
+
+    /* Contenedor del Bastidor de Serigrafía Interactivo */
+    .screen-frame-wrapper {
+      margin: 18px auto 14px;
+      max-width: 460px;
+      border: 10px solid #8c6d46; /* Marco de madera del bastidor */
+      box-shadow:
+        inset 0 0 14px rgba(0,0,0,0.45),
+        0 8px 20px rgba(0,0,0,0.22);
+      background: #ebe5d8;
       position: relative;
+      touch-action: none; /* Vital para arrastrar rasero en celular sin hacer scroll */
+      user-select: none;
     }
 
-    @media (max-width: 780px) {
-      .exhibition-sheet {
+    .mesh-area {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-image: radial-gradient(rgba(0,0,0,0.08) 0.7px, transparent 0.7px);
+      background-size: 4px 4px;
+    }
+
+    /* Estampa botánica debajo de la emulsión (con sobreimpresión multiply) */
+    .serigraph-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 12px;
+    }
+
+    .ink-layer {
+      mix-blend-mode: multiply;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .ink-layer.hidden-ink {
+      opacity: 0 !important;
+    }
+
+    /* Canvas donde está la emulsión / tinta fresca que se barre con el rasero */
+    canvas#squeegeeCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      z-index: 4;
+    }
+
+    canvas#squeegeeCanvas:active {
+      cursor: grabbing;
+    }
+
+    .squeegee-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(25, 24, 23, 0.88);
+      color: #f3efe6;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      padding: 5px 12px;
+      border-radius: 2px;
+      z-index: 5;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.35s ease;
+    }
+
+    /* Controles de tintas planas (Separación de color) */
+    .ink-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+    }
+
+    .ink-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border: 1px solid #b8b0a0;
+      background: #faf7f0;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .ink-swatch.active {
+      border-color: var(--ink-black);
+      background: #e8e1d3;
+      font-weight: 600;
+    }
+
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .btn-reset-print {
+      background: transparent;
+      border: 1px dashed #7a7468;
+      color: #4f4b43;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .btn-reset-print:hover {
+      background: var(--ink-black);
+      color: var(--paper);
+    }
+
+    /* 2. TIRA DE CONTACTOS FOTOGRÁFICOS (35mm) + LUPA DE CUENTAHÍLOS */
+    .photo-strip-section {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .photo-strip-section {
         grid-template-columns: 1fr;
       }
     }
 
-    /* Barra superior tipo ficha museográfica */
-    .catalog-bar {
-      grid-column: 1 / -1;
-      border-bottom: 1px solid var(--line);
-      padding: 12px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-
-    .lighting-controls {
-      display: flex;
-      gap: 6px;
-    }
-
-    .light-btn {
-      background: transparent;
-      border: 1px solid var(--line);
-      color: var(--ink);
-      font-family: 'Space Mono', monospace;
-      font-size: 0.68rem;
-      padding: 4px 10px;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .light-btn.active, .light-btn:hover {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    /* Columna izquierda: Obra botánica interactiva */
-    .artwork-panel {
-      padding: 36px 28px;
-      border-right: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
+    .contact-sheet {
+      background: #121211;
+      padding: 14px 12px;
+      border: 1px solid #383632;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.45);
+      transform: rotate(1.1deg);
       position: relative;
     }
 
-    @media (max-width: 780px) {
-      .artwork-panel {
-        border-right: none;
-        border-bottom: 1px solid var(--line);
-      }
-    }
-
-    .frame-marks {
-      width: 100%;
+    .film-sprockets {
       display: flex;
       justify-content: space-between;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--muted);
+      margin-bottom: 8px;
+      padding: 0 4px;
     }
 
-    svg#botanical-piece {
-      width: 100%;
-      max-width: 340px;
-      height: auto;
-      margin: 16px 0;
-      overflow: visible;
+    .sprocket {
+      width: 10px;
+      height: 6px;
+      background: #2b2926;
+      border-radius: 1px;
     }
 
-    .specimen {
+    .frames-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .film-frame {
+      background: #1f1e1c;
+      border: 1.5px solid #3a3834;
+      aspect-ratio: 1 / 1;
+      padding: 6px;
       cursor: pointer;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-      transform-origin: bottom center;
-    }
-
-    .specimen:hover {
-      transform: scale(1.05) rotate(-1.5deg);
-    }
-
-    .specimen.selected circle,
-    .specimen.selected path,
-    .specimen.selected ellipse {
-      stroke: var(--accent);
-      stroke-width: 2.5px;
-    }
-
-    .caption-micro {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    /* Columna derecha: Texto curatorial y dedicatoria */
-    .curatorial-panel {
-      padding: 36px 32px;
+      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 28px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .artist-tag {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
+    .film-frame:hover, .film-frame.active {
+      border-color: var(--ink-ochre);
+      transform: scale(1.04);
+    }
+
+    /* Marca de crayón graso de edición fotográfica (China marker rojo) */
+    .film-frame.active::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 2px solid #e63946;
+      border-radius: 50% 42% 48% 40%;
+      pointer-events: none;
+      transform: rotate(-4deg);
+    }
+
+    .frame-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      color: #d99b26;
+    }
+
+    .frame-icon {
+      align-self: center;
+      font-size: 1.35rem;
+      filter: grayscale(0.2);
+    }
+
+    .frame-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.56rem;
+      color: #a39e93;
+      text-align: center;
+    }
+
+    /* Nota manuscrita / Ficha de lectura ampliada */
+    .loupe-note {
+      background: #fbf9f3;
+      border: 1px solid #cfc7b6;
+      padding: 20px 22px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      transform: rotate(-0.8deg);
+      position: relative;
+    }
+
+    .loupe-header {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
+      color: var(--ink-magenta);
+      border-bottom: 1px solid #dfd8c8;
+      padding-bottom: 6px;
       margin-bottom: 10px;
-      display: block;
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 3.6vw, 2.8rem);
-      font-weight: 400;
-      line-height: 1.08;
-      margin-bottom: 16px;
-    }
-
-    h1 i {
-      font-style: italic;
-      color: var(--accent);
-    }
-
-    .dedication {
-      font-size: 1.2rem;
-      line-height: 1.55;
-      color: var(--ink);
-      opacity: 0.9;
-    }
-
-    /* Ficha técnica dinámica de cada flor */
-    .placard {
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 18px 0;
-    }
-
-    .placard-header {
       display: flex;
       justify-content: space-between;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-bottom: 8px;
     }
 
-    .placard-title {
+    .loupe-note h3 {
+      font-family: 'Newsreader', serif;
       font-size: 1.35rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      color: var(--ink-black);
     }
 
-    .placard-body {
-      font-size: 1.08rem;
-      line-height: 1.48;
-      color: var(--muted);
+    .loupe-note p {
+      font-size: 1.06rem;
+      line-height: 1.52;
+      color: #2c2a27;
     }
 
-    /* Firma / Sello de cierre */
-    .sign-area {
+    .signature-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed #cfc7b6;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-    }
-
-    .btn-stamp {
-      background: transparent;
-      border: 1px solid var(--ink);
-      color: var(--ink);
-      font-family: 'Space Mono', monospace;
-      font-size: 0.76rem;
-      padding: 10px 16px;
-      cursor: pointer;
-      transition: 0.25s ease;
-    }
-
-    .btn-stamp:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .edition-mark {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      color: #6b665c;
     }
   </style>
 </head>
 <body>
 
-  <article class="exhibition-sheet">
-    <!-- Barra superior -->
-    <div class="catalog-bar">
-      <span>CAT. 2026 // EXPOSICIÓN DE FOTOGRAFÍA</span>
-      <div class="lighting-controls">
-        <button class="light-btn active" data-mode="default">Luz Galería</button>
-        <button class="light-btn" data-mode="golden">Hora Dorada</button>
-        <button class="light-btn" data-mode="darkroom">Cuarto Oscuro</button>
-      </div>
-    </div>
+  <div class="ruler-bar">
+    <span>PRUEBA DE TALLER // N.º 01/01</span>
+    <span>SERIGRAFÍA + 35MM</span>
+  </div>
 
-    <!-- Panel izquierdo: Composición floral minimalista -->
-    <section class="artwork-panel">
-      <div class="frame-marks">
-        <span>[FIG. 01]</span>
-        <span>COMPOSICIÓN BOTÁNICA</span>
-      </div>
+  <main class="workbench">
 
-      <svg id="botanical-piece" viewBox="0 0 320 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Encuadre de visor fotográfico -->
-        <path d="M25 45V25H45M275 25H295V45M295 295V315H275M45 315H25V295" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/>
-        <circle cx="160" cy="170" r="95" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4"/>
+    <!-- PLIEGO DE SERIGRAFÍA -->
+    <section class="print-sheet">
+      <div class="tape" style="top: -11px; left: 28px; transform: rotate(-4deg);"></div>
+      <div class="tape" style="top: -10px; right: 32px; transform: rotate(5deg);"></div>
 
-        <!-- Florero geométrico de vidrio / cerámica -->
-        <path d="M128 215H192L204 300H116L128 215Z" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.5"/>
-        <line x1="122" y1="255" x2="198" y2="255" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+      <span class="reg-mark reg-tl">⊕</span>
+      <span class="reg-mark reg-tr">⊕</span>
+      <span class="reg-mark reg-bl">⊕</span>
+      <span class="reg-mark reg-br">⊕</span>
 
-        <!-- Espécimen 1: Cala / Anturio Arquitectónico -->
-        <g class="specimen selected" data-code="ESPÉCIMEN 01 / 04" data-name="Anturio Terracota — Composición" data-desc="Por tu sensibilidad estética y ese criterio visual que convierte una escena cotidiana en una pieza con discurso propio.">
-          <path d="M160 250C158 190 155 140 160 88" stroke="#5c6b54" stroke-width="2.2"/>
-          <path d="M160 62C136 62 126 88 142 110C152 124 168 124 178 110C194 88 184 62 160 62Z" fill="#c85a48" stroke="currentColor" stroke-width="1.5"/>
-          <line x1="160" y1="74" x2="160" y2="104" stroke="#f2d0a9" stroke-width="3" stroke-linecap="round"/>
-        </g>
-
-        <!-- Espécimen 2: Amapola de Papel -->
-        <g class="specimen" data-code="ESPÉCIMEN 02 / 04" data-name="Amapola Silvestre — Luz y Contraste" data-desc="Porque dominar la luz en fotografía es un arte, y hoy dejaste claro en la sala que sabes exactamente cómo contar historias sin palabras.">
-          <path d="M152 250C135 205 112 170 98 135" stroke="#5c6b54" stroke-width="2"/>
-          <circle cx="95" cy="125" r="24" fill="#e09f3e" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="95" cy="125" r="8" fill="#2b2b28"/>
-        </g>
-
-        <!-- Espécimen 3: Flor de Lino Azul / Gris -->
-        <g class="specimen" data-code="ESPÉCIMEN 03 / 04" data-name="Equinops Botánico — Técnica y Diseño" data-desc="Un homenaje a todo el proceso detrás de cámara: la curaduría, el montaje y la mirada crítica de diseñadora que se nota en cada encuadre.">
-          <path d="M168 250C185 205 208 175 224 142" stroke="#5c6b54" stroke-width="2"/>
-          <circle cx="226" cy="134" r="20" fill="#6b8e9b" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="226" cy="134" r="11" fill="none" stroke="#f4f1ea" stroke-width="1" stroke-dasharray="2 2"/>
-        </g>
-
-        <!-- Espécimen 4: Rama de Eucalipto -->
-        <g class="specimen" data-code="ESPÉCIMEN 04 / 04" data-name="Follaje de Eucalipto — Horizonte" data-desc="Que este logro en la exposición sea solo una muestra de todo lo que vas a crear en las artes visuales. ¡Muchísimas felicidades, Mich!">
-          <path d="M164 250C178 220 198 202 222 188" stroke="#5c6b54" stroke-width="1.8"/>
-          <ellipse cx="195" cy="196" rx="11" ry="6" transform="rotate(-35 195 196)" fill="#7a8c74" stroke="currentColor" stroke-width="1.2"/>
-          <ellipse cx="214" cy="184" rx="10" ry="5" transform="rotate(-20 214 184)" fill="#7a8c74" stroke="currentColor" stroke-width="1.2"/>
-          <ellipse cx="206" cy="207" rx="10" ry="5" transform="rotate(25 206 207)" fill="#7a8c74" stroke="currentColor" stroke-width="1.2"/>
-        </g>
-      </svg>
-
-      <p class="caption-micro">Selecciona cada espécimen en el arreglo para leer su ficha.</p>
-    </section>
-
-    <!-- Panel derecho: Texto curatorial -->
-    <section class="curatorial-panel">
-      <div>
-        <span class="artist-tag">Homenaje a Michelle</span>
-        <h1>El arte de saber <i>mirar</i> y detener el tiempo.</h1>
-        <p class="dedication">
-          Para celebrar el éxito de tu exposición fotográfica. Como no podía entregarte un ramo convencional, diseñé esta pieza botánica interactiva a la altura de tu ojo artístico.
-        </p>
+      <div class="sheet-meta">
+        <span>EDICIÓN ESPECIAL: MICHELLE</span>
+        <span>TÉCNICA: TINTA PLANA SOBRE ALGODÓN</span>
       </div>
 
-      <div class="placard">
-        <div class="placard-header">
-          <span id="specCode">ESPÉCIMEN 01 / 04</span>
-          <span>COLECCIÓN PRIVADA</span>
+      <h1 class="sheet-title">
+        Ramo Impreso
+        <span>Para celebrar el triunfo de tu exposición de fotografía.</span>
+      </h1>
+
+      <!-- BASTIDOR DE SERIGRAFÍA CON RASERO INTERACTIVO -->
+      <div class="screen-frame-wrapper">
+        <div class="mesh-area" id="meshArea">
+          <!-- Arte floral en capas de tinta independientes (Serigrafía / Risografía) -->
+          <svg class="serigraph-art" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <!-- CAPA 1: TINTA OCRE (Formas orgánicas / Sol de cuarto oscuro) -->
+            <g class="ink-layer" id="layer-ochre" fill="#e09128">
+              <circle cx="205" cy="115" r="56" opacity="0.82"/>
+              <path d="M135 165 C115 140, 125 112, 152 122 C172 130, 165 162, 135 165 Z" opacity="0.88"/>
+              <path d="M262 155 C285 135, 280 105, 252 115 C234 122, 240 152, 262 155 Z" opacity="0.88"/>
+              <ellipse cx="188" cy="212" rx="34" ry="14" transform="rotate(-12 188 212)" opacity="0.75"/>
+            </g>
+
+            <!-- CAPA 2: TINTA CARMÍN / MAGENTA (Pétalos y flores impresas) -->
+            <g class="ink-layer" id="layer-magenta" fill="#d93848">
+              <!-- Flor principal estilo grabado botánico -->
+              <path d="M200 62 C215 82, 238 85, 224 106 C242 120, 226 142, 204 130 C192 150, 168 138, 178 118 C156 112, 164 86, 184 92 C184 70, 194 58, 200 62 Z" opacity="0.9"/>
+              <!-- Botón lateral izquierdo -->
+              <path d="M126 128 C112 104, 134 86, 148 106 C160 88, 178 108, 156 128 C146 138, 132 136, 126 128 Z" opacity="0.88"/>
+              <!-- Botón lateral derecho -->
+              <path d="M268 122 C282 98, 260 82, 246 102 C234 84, 216 104, 238 124 C248 134, 262 130, 268 122 Z" opacity="0.88"/>
+              <!-- Sello editorial -->
+              <rect x="305" y="232" width="64" height="22" rx="2" opacity="0.9"/>
+              <text x="337" y="247" fill="#f3efe6" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="bold" text-anchor="middle">EXPO '26</text>
+            </g>
+
+            <!-- CAPA 3: TINTA NEGRA (Lineart de grabado, tallos y tipografía de taller) -->
+            <g class="ink-layer" id="layer-black" stroke="#191817" fill="none" stroke-linecap="round">
+              <!-- Tallos cruzados -->
+              <path d="M198 112 Q192 185 178 268" stroke-width="2.6"/>
+              <path d="M144 122 Q168 190 212 268" stroke-width="2.2"/>
+              <path d="M254 118 Q224 188 188 268" stroke-width="2.2"/>
+              <!-- Hojas grabadas con achurado -->
+              <path d="M168 178 C142 172, 132 192, 158 198 C166 200, 172 188, 168 178 Z" stroke-width="1.8"/>
+              <path d="M148 184 L164 188 M152 191 L163 193" stroke-width="1.2"/>
+              <path d="M226 172 C252 164, 262 184, 236 192 C228 194, 222 182, 226 172 Z" stroke-width="1.8"/>
+              <path d="M246 178 L230 183 M242 185 L231 187" stroke-width="1.2"/>
+              <!-- Pistilos y detalles de trazo -->
+              <circle cx="198" cy="105" r="5" fill="#191817"/>
+              <path d="M198 105 L188 92 M198 105 L209 93 M198 105 L202 119" stroke-width="1.4"/>
+              <!-- Papel kraft estilizado en líneas de contorno -->
+              <path d="M148 214 L242 214 L218 274 L172 274 Z" stroke-width="2" stroke-dasharray="5 3"/>
+              <!-- Anotación de margen tipo prueba de artista -->
+              <text x="24" y="256" fill="#191817" stroke="none" font-family="IBM Plex Mono, monospace" font-size="9.5">P/A — Para Mich</text>
+              <text x="24" y="270" fill="#191817" stroke="none" font-family="IBM Plex Mono, monospace" font-size="8.5" opacity="0.75">Mirada &amp; Composición</text>
+            </g>
+          </svg>
+
+          <!-- Capa de malla entintada que se revela al deslizar el dedo/mouse -->
+          <canvas id="squeegeeCanvas"></canvas>
+          <div class="squeegee-hint" id="squeegeeHint">⇄ Desliza el rasero sobre la malla para estampar</div>
         </div>
-        <h2 class="placard-title" id="specName">Anturio Terracota — Composición</h2>
-        <p class="placard-body" id="specDesc">
-          Por tu sensibilidad estética y ese criterio visual que convierte una escena cotidiana en una pieza con discurso propio.
-        </p>
       </div>
 
-      <div class="sign-area">
-        <button class="btn-stamp" id="stampBtn">Sellar certificado de exposición</button>
-        <span class="edition-mark" id="stampStatus">EDICIÓN 1/1</span>
+      <!-- Separación de tintas (como en taller de gráfica) -->
+      <div class="ink-controls">
+        <button class="ink-swatch active" data-layer="layer-black">
+          <span class="swatch-dot" style="background:#191817;"></span> Tinta Negra
+        </button>
+        <button class="ink-swatch active" data-layer="layer-magenta">
+          <span class="swatch-dot" style="background:#d93848;"></span> Carmín
+        </button>
+        <button class="ink-swatch active" data-layer="layer-ochre">
+          <span class="swatch-dot" style="background:#e09128;"></span> Ocre
+        </button>
+        <button class="btn-reset-print" id="reinkBtn">↻ Entintar malla</button>
       </div>
     </section>
-  </article>
+
+    <!-- TIRA DE NEGATIVOS / HOJA DE CONTACTOS + FICHA CURATORIAL -->
+    <section class="photo-strip-section">
+      <div class="contact-sheet">
+        <div class="film-sprockets">
+          <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+          <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+          <span class="sprocket"></span><span class="sprocket"></span>
+        </div>
+
+        <div class="frames-grid">
+          <div class="film-frame active"
+               data-meta="FOTOGRAMA 01A // ENCUADRE"
+               data-title="El ojo detrás de la cámara"
+               data-text="No cualquiera logra que una fotografía detenga a la gente en una sala. Tu sensibilidad como artista visual se nota en cada decisión de luz, corte y narrativa.">
+            <span class="frame-num">01A</span>
+            <span class="frame-icon">🎞️</span>
+            <span class="frame-label">MIRADA</span>
+          </div>
+
+          <div class="film-frame"
+               data-meta="FOTOGRAMA 02A // PROCESO"
+               data-title="Del boceto al montaje"
+               data-text="Detrás de una exposición exitosa hay horas de edición, pruebas de impresión, curaduría y criterio de diseño. Hoy todo ese trabajo habla por sí solo.">
+            <span class="frame-num">02A</span>
+            <span class="frame-icon">🖨️</span>
+            <span class="frame-label">TALLER</span>
+          </div>
+
+          <div class="film-frame"
+               data-meta="FOTOGRAMA 03A // HORIZONTE"
+               data-title="Que sigan las salas llenas"
+               data-text="Quería regalarte flores, pero algo que sí hiciera justicia a lo que estudias y creas. ¡Muchas felicidades por este logro, Michelle!">
+            <span class="frame-num">03A</span>
+            <span class="frame-icon">🌿</span>
+            <span class="frame-label">TRIUNFO</span>
+          </div>
+        </div>
+
+        <div class="film-sprockets" style="margin-top: 8px; margin-bottom: 0;">
+          <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+          <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+          <span class="sprocket"></span><span class="sprocket"></span>
+        </div>
+      </div>
+
+      <!-- Nota de revisión con lupa -->
+      <article class="loupe-note">
+        <div class="tape" style="top: -11px; right: 24px; width: 72px; transform: rotate(3deg);"></div>
+        <div class="loupe-header">
+          <span id="frameMeta">FOTOGRAMA 01A // ENCUADRE</span>
+          <span>HOJA DE CONTACTO</span>
+        </div>
+        <h3 id="frameTitle">El ojo detrás de la cámara</h3>
+        <p id="frameText">
+          No cualquiera logra que una fotografía detenga a la gente en una sala. Tu sensibilidad como artista visual se nota en cada decisión de luz, corte y narrativa.
+        </p>
+        <div class="signature-footer">
+          <span>Toca los cuadros del rollo 35mm</span>
+          <span>2026 • HECHO A MANO</span>
+        </div>
+      </article>
+    </section>
+
+  </main>
 
   <script>
-    // Cambio de atmósfera de iluminación
-    const lightBtns = document.querySelectorAll('.light-btn');
-    lightBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        lightBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const mode = btn.getAttribute('data-mode');
-        document.body.className = mode === 'default' ? '' : `mode-${mode}`;
-      });
-    });
+    // --- 1. SIMULACIÓN DE RASERO DE SERIGRAFÍA EN CANVAS ---
+    const canvas = document.getElementById('squeegeeCanvas');
+    const ctx = canvas.getContext('2d');
+    const hint = document.getElementById('squeegeeHint');
+    const reinkBtn = document.getElementById('reinkBtn');
 
-    // Selección de especímenes botánicos
-    const specimens = document.querySelectorAll('.specimen');
-    const specCode = document.getElementById('specCode');
-    const specName = document.getElementById('specName');
-    const specDesc = document.getElementById('specDesc');
+    let isDrawing = false;
+    let lastX = null;
+    let lastY = null;
+    let strokeCount = 0;
 
-    specimens.forEach(spec => {
-      spec.addEventListener('click', () => {
-        specimens.forEach(s => s.classList.remove('selected'));
-        spec.classList.add('selected');
+    function initScreenMesh() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width * 2;
+      canvas.height = rect.height * 2;
+      ctx.scale(2, 2);
 
-        specCode.textContent = spec.getAttribute('data-code');
-        specName.textContent = spec.getAttribute('data-name');
-        specDesc.textContent = spec.getAttribute('data-desc');
-      });
-    });
+      // Relleno de emulsión fotosensible verde-azulada de serigrafía
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#3b6e6c';
+      ctx.fillRect(0, 0, rect.width, rect.height);
 
-    // Sello interactivo de galería
-    const stampBtn = document.getElementById('stampBtn');
-    const stampStatus = document.getElementById('stampStatus');
-    let stamped = false;
-
-    stampBtn.addEventListener('click', () => {
-      stamped = !stamped;
-      if (stamped) {
-        stampBtn.textContent = '✓ Obra certificada con éxito';
-        stampStatus.textContent = 'FIRMADO // 2026';
-        stampStatus.style.color = 'var(--accent)';
-      } else {
-        stampBtn.textContent = 'Sellar certificado de exposición';
-        stampStatus.textContent = 'EDICIÓN 1/1';
-        stampStatus.style.color = 'var(--muted)';
+      // Textura de trama de malla
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+      for (let x = 0; x < rect.width; x += 4) {
+        ctx.fillRect(x, 0, 1, rect.height);
       }
+      for (let y = 0; y < rect.height; y += 4) {
+        ctx.fillRect(0, y, rect.width, 1);
+      }
+
+      // Etiqueta impresa sobre la emulsión sin revelar
+      ctx.fillStyle = 'rgba(243, 239, 230, 0.85)';
+      ctx.font = '600 12px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('[ MALLA ENTINTADA — LISTA PARA ESTAMPAR ]', rect.width / 2, rect.height / 2 - 6);
+      ctx.font = '11px "IBM Plex Mono", monospace';
+      ctx.fillStyle = 'rgba(243, 239, 230, 0.65)';
+      ctx.fillText('Pasa el rasero de lado a lado', rect.width / 2, rect.height / 2 + 14);
+
+      strokeCount = 0;
+      hint.style.opacity = '1';
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function pullSqueegee(x, y) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = 'butt';
+      ctx.lineJoin = 'round';
+      // Ancho de rasero de serigrafía
+      ctx.lineWidth = 54;
+
+      ctx.beginPath();
+      if (lastX !== null && lastY !== null) {
+        ctx.moveTo(lastX, lastY);
+      } else {
+        ctx.moveTo(x - 1, y);
+      }
+      ctx.lineTo(x, y);
+      ctx.stroke();
+
+      lastX = x;
+      lastY = y;
+      strokeCount++;
+
+      if (strokeCount > 8) {
+        hint.style.opacity = '0';
+      }
+    }
+
+    canvas.addEventListener('mousedown', (e) => {
+      isDrawing = true;
+      const pos = getPos(e);
+      lastX = pos.x;
+      lastY = pos.y;
+      pullSqueegee(pos.x, pos.y);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDrawing) return;
+      const pos = getPos(e);
+      pullSqueegee(pos.x, pos.y);
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDrawing = false;
+      lastX = null;
+      lastY = null;
+    });
+
+    canvas.addEventListener('touchstart', (e) => {
+      isDrawing = true;
+      const pos = getPos(e);
+      lastX = pos.x;
+      lastY = pos.y;
+      pullSqueegee(pos.x, pos.y);
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (!isDrawing) return;
+      const pos = getPos(e);
+      pullSqueegee(pos.x, pos.y);
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', () => {
+      isDrawing = false;
+      lastX = null;
+      lastY = null;
+    });
+
+    reinkBtn.addEventListener('click', initScreenMesh);
+    window.addEventListener('load', initScreenMesh);
+
+    // --- 2. SEPARACIÓN DE CAPAS DE TINTA (SERIGRAFÍA) ---
+    const swatches = document.querySelectorAll('.ink-swatch');
+    swatches.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('active');
+        const layerId = btn.getAttribute('data-layer');
+        const layer = document.getElementById(layerId);
+        layer.classList.toggle('hidden-ink');
+      });
+    });
+
+    // --- 3. SELECCIÓN DE FOTOGRAMAS EN HOJA DE CONTACTO ---
+    const frames = document.querySelectorAll('.film-frame');
+    const frameMeta = document.getElementById('frameMeta');
+    const frameTitle = document.getElementById('frameTitle');
+    const frameText = document.getElementById('frameText');
+
+    frames.forEach(frame => {
+      frame.addEventListener('click', () => {
+        frames.forEach(f => f.classList.remove('active'));
+        frame.classList.add('active');
+
+        frameMeta.textContent = frame.getAttribute('data-meta');
+        frameTitle.textContent = frame.getAttribute('data-title');
+        frameText.textContent = frame.getAttribute('data-text');
+      });
     });
   </script>
 </body>
